@@ -122,6 +122,20 @@ There is no app-side cleanup (the old Vercel cron was removed). DELETE does not 
 the database: after a big cleanup run `vacuum full analyze <table>;` manually from the
 SQL Editor. Check sizes with `web/supabase-db-size-diagnostics.sql`.
 
+## Library protection
+
+On 2026-11-30 deleting 3 rows from the legacy `public.users` table (Table Editor) cascaded
+into `articles` and wiped the whole library (Free plan: no backups).
+`web/supabase-migration-protect-library.sql`:
+
+- drops every FK pointing to the legacy `public.users` (the apps never use it; auth is
+  `auth.users`, profiles are `user_profiles`), so it can no longer cascade anything;
+- adds trigger `articles_guard_bulk_delete`: any single DELETE removing more than 10
+  articles (cascades included) is rejected. Intentional bulk delete: in a transaction,
+  `set local superreader.allow_bulk_article_delete = 'on';` first.
+
+Never add a new `ON DELETE CASCADE` into `articles` from a user/profile table.
+
 ## Public article links
 
 The owner of an article can publish it via an unguessable link `/p/<token>` readable
