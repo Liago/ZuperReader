@@ -24,7 +24,8 @@ final class LibraryHomeViewModel: ObservableObject {
     @Published private(set) var hasLoaded = false
     @Published private(set) var errorMessage: String?
 
-    private var userId: String?
+    /// Signed-in user of the last `load`, also used by the "All articles" pages.
+    private(set) var userId: String?
 
     // MARK: Loading
 
@@ -89,12 +90,6 @@ final class LibraryHomeViewModel: ObservableObject {
             .filter { (categories.category(for: $0) ?? .other) == category }
     }
 
-    /// "All articles": the whole Library, Up next included, newest save first
-    /// (the overview is already fetched ordered by `created_at` desc).
-    func allArticles(readingStatus: ReadingStatus?) -> [Article] {
-        articles.filter { readingStatus == nil || $0.readingStatus == readingStatus }
-    }
-
     /// Library articles outside "Up next" matching the reading-status filter.
     func visibleArticles(readingStatus: ReadingStatus?, excluding queuedIds: Set<String>) -> [Article] {
         articles.filter { article in
@@ -105,31 +100,46 @@ final class LibraryHomeViewModel: ObservableObject {
     // MARK: Actions
 
     func toggleFavorite(_ article: Article) async {
-        guard let index = articles.firstIndex(where: { $0.id == article.id }) else { return }
-        let newValue = !articles[index].isFavorite
-        articles[index].isFavorite = newValue
+        let current = articles.first(where: { $0.id == article.id })?.isFavorite ?? article.isFavorite
+        await setFavorite(article, to: !current)
+    }
+
+    /// Sets the favorite flag on the server (optimistic on the home list).
+    /// Works for articles not in `articles` too ("All articles" pages).
+    /// Returns `false` when the server call failed.
+    @discardableResult
+    func setFavorite(_ article: Article, to newValue: Bool) async -> Bool {
+        let index = articles.firstIndex(where: { $0.id == article.id })
+        let previous = index.map { articles[$0].isFavorite }
+        if let index { articles[index].isFavorite = newValue }
 
         do {
             try await SupabaseService.shared.toggleFavorite(articleId: article.id, isFavorite: newValue)
+            return true
         } catch {
             print("Failed to toggle favorite: \(error)")
-            if let index = articles.firstIndex(where: { $0.id == article.id }) {
-                articles[index].isFavorite = !newValue
+            if let previous, let index = articles.firstIndex(where: { $0.id == article.id }) {
+                articles[index].isFavorite = previous
             }
+            return false
         }
     }
 
-    func delete(_ article: Article) async {
+    /// Returns `false` when the server call failed (the home list is restored).
+    @discardableResult
+    func delete(_ article: Article) async -> Bool {
         let previous = articles
         articles.removeAll { $0.id == article.id }
         ReadingQueueStore.shared.removeLocally(articleId: article.id)
 
         do {
             try await SupabaseService.shared.deleteArticle(articleId: article.id)
+            return true
         } catch {
             print("Failed to delete article: \(error)")
             articles = previous
             await ReadingQueueStore.shared.refresh()
+            return false
         }
     }
 

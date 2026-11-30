@@ -187,6 +187,50 @@ actor SupabaseService {
         }
     }
 
+    // MARK: - Library pages ("All articles" · infinite scroll)
+
+    /// One page of the Library in the light overview form (no body), newest
+    /// save first, optionally limited to one reading status. `totalCount` is
+    /// the number of matching rows on the server (exact count), so the header
+    /// can show the full total while only `limit` rows are downloaded.
+    func getLibraryArticlesPage(
+        userId: String,
+        readingStatus: ReadingStatus?,
+        offset: Int,
+        limit: Int
+    ) async throws -> (articles: [Article], totalCount: Int?) {
+        let columns = Self.overviewColumns + (supportsArticleCategories ? Self.categoryColumns : "")
+        do {
+            var query = client
+                .from("articles")
+                .select(columns, count: .exact)
+                .eq("user_id", value: userId.lowercased())
+
+            if let readingStatus {
+                query = query.eq("reading_status", value: readingStatus.rawValue)
+            }
+
+            // `id` as tie-breaker keeps the order stable across pages when
+            // several articles share the same `created_at`.
+            let response: PostgrestResponse<[Article]> = try await query
+                .order("created_at", ascending: false)
+                .order("id", ascending: false)
+                .range(from: offset, to: offset + limit - 1)
+                .execute()
+
+            return (response.value, response.count)
+        } catch let error where supportsArticleCategories && Self.isMissingColumnError(error) {
+            print("⚠️ articles.category missing — run web/supabase-migration-article-category.sql")
+            supportsArticleCategories = false
+            return try await getLibraryArticlesPage(
+                userId: userId,
+                readingStatus: readingStatus,
+                offset: offset,
+                limit: limit
+            )
+        }
+    }
+
     func updateArticleCategory(articleId: String, category: ArticleCategory, source: ArticleCategorySource) async throws {
         guard supportsArticleCategories else { throw SupabaseError.updateFailed }
         do {

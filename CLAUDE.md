@@ -215,6 +215,10 @@ shelves (`CategoryShelfView`, "See all" → `CategoryArticlesView`).
 - Between Up next and the shelves, an "All articles" row opens `CategoryArticlesView`
   with scope `.all`: the whole Library (Up next included) newest save first, grouped
   by save date (Today / Yesterday / This week / This month / month name).
+  It is paginated on the server with infinite scroll (`AllArticlesViewModel`, 15 rows per
+  request via `SupabaseService.getLibraryArticlesPage`, exact total for the header, the
+  reading-status filter applied in the query); category pages still slice the home's
+  in-memory Library.
 - Manual "Move to…" in the long-press menu stores source `user`.
 - Feed items can be added to Up next from their long-press menu
   (`RSSLibrarySaveStore.addToUpNext`): the item is saved to the Library first (or the

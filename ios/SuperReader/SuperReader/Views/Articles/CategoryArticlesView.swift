@@ -14,11 +14,15 @@ enum LibraryArticlesScope: Hashable {
 // MARK: - Category Articles ("See all" of a home shelf / "All articles")
 //
 // The Library articles of one scope, honouring the home's reading-status
-// filter and list/grid mode.
+// filter and list/grid mode. Category pages slice the home's in-memory
+// Library; "All articles" loads from Supabase in pages of 15 as the user
+// scrolls (infinite scroll, `AllArticlesViewModel`).
 
 struct CategoryArticlesView: View {
     let scope: LibraryArticlesScope
     @ObservedObject var viewModel: LibraryHomeViewModel
+    /// Server-side pages behind the `.all` scope.
+    @StateObject private var pager = AllArticlesViewModel()
     /// `false` when this page is a root (iPad sidebar), where there is
     /// nothing to go back to.
     var showsBackButton: Bool = true
@@ -58,8 +62,24 @@ struct CategoryArticlesView: View {
                 categories: categoryStore
             )
         case .all:
-            return viewModel.allArticles(readingStatus: readingStatus)
+            // Already filtered by reading status on the server.
+            return pager.articles
         }
+    }
+
+    private var isAllScope: Bool {
+        if case .all = scope { return true }
+        return false
+    }
+
+    /// Signed-in user: the home's last load, else the auth session.
+    private var userId: String? {
+        viewModel.userId ?? AuthManager.shared.user?.id.uuidString
+    }
+
+    /// First page of "All articles" still on its way.
+    private var isLoadingFirstPage: Bool {
+        isAllScope && !pager.hasLoadedFirstPage
     }
 
     /// Category pages are one untitled block; "All articles" is split by save date.
@@ -94,8 +114,14 @@ struct CategoryArticlesView: View {
             VStack(spacing: 0) {
                 header
 
-                if articles.isEmpty {
-                    emptyView
+                if isLoadingFirstPage {
+                    loadingView
+                } else if articles.isEmpty {
+                    if isAllScope, let error = pager.pageError {
+                        errorView(error)
+                    } else {
+                        emptyView
+                    }
                 } else if themeManager.viewMode == .grid {
                     gridView
                 } else {
@@ -105,6 +131,12 @@ struct CategoryArticlesView: View {
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+        // "All articles": (re)start from page 1 on appear and whenever the
+        // reading-status filter changes.
+        .task(id: savedStatusFilter) {
+            guard isAllScope, let userId else { return }
+            await pager.start(userId: userId, readingStatus: readingStatus)
+        }
     }
 
     // MARK: - Header
@@ -167,7 +199,8 @@ struct CategoryArticlesView: View {
     }
 
     private var countLabel: String {
-        let n = articles.count
+        // "All articles" shows the server total, not just the loaded pages.
+        let n = isAllScope ? (pager.totalCount ?? articles.count) : articles.count
         var label = "\(n) \(n == 1 ? "article" : "articles")"
         if let readingStatus {
             label += " · \(readingStatus.displayName)"
@@ -193,6 +226,7 @@ struct CategoryArticlesView: View {
                 Section {
                     ForEach(group.articles) { article in
                         listRow(for: article)
+                            .onAppear { loadMoreIfNeeded(after: article) }
                     }
                 } header: {
                     if let title = group.title {
@@ -208,6 +242,13 @@ struct CategoryArticlesView: View {
                 }
             }
 
+            if isAllScope {
+                pageFooter
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
+
             Color.clear
                 .frame(height: Spacing.scrollBottomInset)
                 .listRowSeparator(.hidden)
@@ -217,7 +258,7 @@ struct CategoryArticlesView: View {
         .listSectionSpacing(0)
         .scrollContentBackground(.hidden)
         .background(themeManager.colors.page)
-        .refreshable { await viewModel.refresh() }
+        .refreshable { await refresh() }
     }
 
     private func listRow(for article: Article) -> some View {
@@ -251,7 +292,7 @@ struct CategoryArticlesView: View {
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
-                Task { await viewModel.delete(article) }
+                delete(article)
             } label: {
                 Label("Delete", systemImage: "trash")
             }
@@ -272,15 +313,16 @@ struct CategoryArticlesView: View {
                                 ArticleCardView(
                                     article: article,
                                     queueState: queueState(for: article),
-                                    onFavorite: { Task { await viewModel.toggleFavorite(article) } },
+                                    onFavorite: { toggleFavorite(article) },
                                     onAddToQueue: { Task { await viewModel.addToQueue(article) } },
-                                    onDelete: { Task { await viewModel.delete(article) } },
+                                    onDelete: { delete(article) },
                                     currentCategory: categoryStore.category(for: article),
                                     onMoveToCategory: { viewModel.move(article, to: $0) }
                                 )
                             }
                             .buttonStyle(.plain)
                             .articleZoomSource(id: article.id, in: articleZoom)
+                            .onAppear { loadMoreIfNeeded(after: article) }
                         }
                     } header: {
                         if let title = group.title {
@@ -292,9 +334,16 @@ struct CategoryArticlesView: View {
             }
             .padding(.horizontal, Spacing.screenHorizontal)
             .padding(.top, Spacing.md)
-            .padding(.bottom, Spacing.scrollBottomInset)
+
+            if isAllScope {
+                pageFooter
+                    .padding(.horizontal, Spacing.screenHorizontal)
+            }
+
+            Color.clear
+                .frame(height: Spacing.scrollBottomInset)
         }
-        .refreshable { await viewModel.refresh() }
+        .refreshable { await refresh() }
     }
 
     @ViewBuilder
@@ -303,11 +352,134 @@ struct CategoryArticlesView: View {
             article: article,
             currentCategory: categoryStore.category(for: article),
             queueState: queueState(for: article),
-            onFavorite: { Task { await viewModel.toggleFavorite(article) } },
+            onFavorite: { toggleFavorite(article) },
             onAddToQueue: { Task { await viewModel.addToQueue(article) } },
             onMove: { viewModel.move(article, to: $0) },
-            onDelete: { Task { await viewModel.delete(article) } }
+            onDelete: { delete(article) }
         )
+    }
+
+    // MARK: - Paging
+
+    private func loadMoreIfNeeded(after article: Article) {
+        guard isAllScope else { return }
+        pager.loadMoreIfNeeded(currentArticle: article)
+    }
+
+    private func refresh() async {
+        if isAllScope {
+            // The home shelves stay in step too (counts, Up next, categories).
+            async let home: Void = viewModel.refresh()
+            async let pages: Void = pager.refresh()
+            _ = await (home, pages)
+        } else {
+            await viewModel.refresh()
+        }
+    }
+
+    /// Bottom of "All articles": spinner while a page loads, "Try again" after
+    /// a failure, a quiet end marker once every page is in.
+    @ViewBuilder
+    private var pageFooter: some View {
+        Group {
+            if pager.isLoadingPage {
+                ProgressView()
+                    .tint(themeManager.colors.muted)
+                    .accessibilityLabel("Loading more articles")
+            } else if pager.pageError != nil {
+                VStack(spacing: Spacing.sm) {
+                    Text("Couldn't load more articles.")
+                        .font(Typography.meta)
+                        .foregroundColor(themeManager.colors.muted)
+                    Button("Try again") { pager.retry() }
+                        .font(Typography.ui(14, weight: .semibold))
+                        .foregroundColor(themeManager.colors.accent)
+                        .frame(minHeight: Spacing.minTapTarget)
+                }
+            } else if !pager.hasMore && articles.count > AllArticlesViewModel.pageSize {
+                Text("You're all caught up")
+                    .font(Typography.meta)
+                    .foregroundColor(themeManager.colors.muted)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, Spacing.lg)
+    }
+
+    private var loadingView: some View {
+        ScrollView {
+            VStack(spacing: themeManager.viewMode == .grid ? Spacing.md : 0) {
+                ForEach(0..<6, id: \.self) { _ in
+                    if themeManager.viewMode == .grid {
+                        ArticleCardSkeleton()
+                    } else {
+                        ArticleRowSkeleton()
+                    }
+                }
+            }
+            .padding(.horizontal, Spacing.screenHorizontal)
+            .padding(.top, Spacing.md)
+        }
+        .scrollDisabled(true)
+        .accessibilityLabel("Loading articles")
+    }
+
+    private func errorView(_ message: String) -> some View {
+        VStack(spacing: Spacing.md) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.system(size: 40))
+                .foregroundColor(themeManager.colors.text.opacity(0.35))
+                .accessibilityHidden(true)
+
+            Text("Couldn't load your articles")
+                .font(Typography.sheetTitle)
+                .foregroundColor(themeManager.colors.text)
+
+            Text(message)
+                .font(Typography.ui(15))
+                .foregroundColor(themeManager.colors.muted)
+                .multilineTextAlignment(.center)
+
+            Button {
+                Task { await pager.refresh() }
+            } label: {
+                Text("Try again")
+                    .font(Typography.ui(15, weight: .semibold))
+                    .foregroundColor(themeManager.colors.page)
+                    .padding(.horizontal, Spacing.lg)
+                    .frame(minHeight: Spacing.minTapTarget)
+                    .background(Capsule().fill(themeManager.colors.accent))
+            }
+        }
+        .padding(Spacing.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    // MARK: - Actions
+
+    private func toggleFavorite(_ article: Article) {
+        guard isAllScope else {
+            Task { await viewModel.toggleFavorite(article) }
+            return
+        }
+        let current = pager.articles.first(where: { $0.id == article.id })?.isFavorite ?? article.isFavorite
+        pager.setFavorite(!current, for: article.id)
+        Task {
+            let saved = await viewModel.setFavorite(article, to: !current)
+            if !saved { pager.setFavorite(current, for: article.id) }
+        }
+    }
+
+    private func delete(_ article: Article) {
+        guard isAllScope else {
+            Task { await viewModel.delete(article) }
+            return
+        }
+        pager.remove(articleId: article.id)
+        Task {
+            let deleted = await viewModel.delete(article)
+            if !deleted { await pager.refresh() }
+        }
     }
 
     // MARK: - Empty
