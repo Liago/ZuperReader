@@ -138,6 +138,42 @@ exports.handler = async (event) => {
 
 
 
+		// Fallback: fill date/author from JSON-LD when Mercury found none
+		// (e.g. unaparolaalgiorno.it only exposes datePublished there)
+		if (result && (!result.date_published || !result.author)) {
+			try {
+				const cheerio = require('cheerio');
+				const $ = cheerio.load(htmlContent);
+				const nodes = [];
+				$('script[type="application/ld+json"]').each((i, el) => {
+					try {
+						const data = JSON.parse($(el).html());
+						const queue = Array.isArray(data) ? data : [data];
+						while (queue.length) {
+							const node = queue.shift();
+							if (!node || typeof node !== 'object') continue;
+							nodes.push(node);
+							if (Array.isArray(node['@graph'])) queue.push(...node['@graph']);
+						}
+					} catch (e) { /* ignore malformed JSON-LD */ }
+				});
+				const withDate = nodes.find(n => n.datePublished);
+				if (!result.date_published && withDate) {
+					const date = new Date(withDate.datePublished);
+					if (!isNaN(date)) result.date_published = date.toISOString();
+				}
+				const withAuthor = nodes.find(n => n.author);
+				if (!result.author && withAuthor) {
+					const authors = [].concat(withAuthor.author)
+						.map(a => (typeof a === 'string' ? a : a && a.name))
+						.filter(Boolean);
+					if (authors.length) result.author = authors.join(', ');
+				}
+			} catch (err) {
+				console.error('JSON-LD fallback failed:', err);
+			}
+		}
+
 		// Decode HTML entities in all text fields after Mercury parsing
 		if (result) {
 			if (result.title) result.title = he.decode(result.title);

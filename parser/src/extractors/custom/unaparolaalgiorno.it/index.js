@@ -1,3 +1,6 @@
+// Kept in sync with parser-api/extractors/unaparolaalgiorno.it.js (the one used
+// in production). Nuxt markup (Nov 2026): everything is inside `article.word`,
+// with no `.content` wrapper.
 export const UnaparolaalgiornoltExtractor = {
   domain: 'unaparolaalgiorno.it',
 
@@ -11,51 +14,64 @@ export const UnaparolaalgiornoltExtractor = {
 
   author: {
     selectors: [
-      // Author is embedded in .word-datapub text, fallback to site name
+      'article.word strong.whitespace-nowrap',
       ['meta[name="author"]', 'value'],
     ],
   },
 
   date_published: {
-    selectors: [
-      ['meta[property="article:published_time"]', 'value'],
-      '.word-datapub',
-    ],
+    selectors: [['meta[property="article:published_time"]', 'value']],
   },
 
   lead_image_url: {
-    selectors: [
-      ['meta[property="og:image"]', 'value'],
-    ],
+    selectors: [['meta[property="og:image"]', 'value']],
   },
 
   content: {
-    selectors: [
-      // Main content is in .word-commento, but we want full .content
-      'article.word .content',
-      '.word .content',
-      'article.word',
-    ],
+    selectors: ['article.word'],
 
-    // Clean up elements that shouldn't be in the content
+    transforms: {
+      // Drop the bottom share bar: the <hr> and everything after it
+      hr: $node => {
+        $node.nextAll().remove();
+        $node.remove();
+      },
+      // "significato" / "etimologia" labels as bold paragraphs
+      'article.word h2': ($node, $) => {
+        const label = $node.text().trim();
+        const pretty = label.charAt(0).toUpperCase() + label.slice(1);
+        $node.replaceWith(
+          $('<p></p>').append($('<strong></strong>').text(pretty))
+        );
+      },
+      '.word-esempi ul': 'div',
+      '.word-esempi li': 'blockquote',
+      // "Parola pubblicata il … · di …" line
+      strong: $node => {
+        const $parent = $node.parent();
+        if (/^\s*Parola pubblicata il/.test($parent.text())) $parent.remove();
+      },
+    },
+
     clean: [
-      '.social-share-container',
-      '.social-share',
-      '#quiz-section-container',
-      '#daily-quiz-section',
+      'h1',
+      'button',
+      'a[href$="#commenti"]',
+      '#commenti',
+      'section#commenti',
       'script',
       'style',
-      '.newsletter-box',
-      '#comments-container',
-      '#next-section-container',
+      'svg',
+      '.iconify',
     ],
+
+    defaultCleaner: false,
   },
 
   excerpt: {
     selectors: [
       ['meta[name="description"]', 'value'],
       ['meta[property="og:description"]', 'value'],
-      '.word-significato',
     ],
   },
 };
