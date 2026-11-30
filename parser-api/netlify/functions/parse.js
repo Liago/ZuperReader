@@ -1,6 +1,7 @@
 const Mercury = require('@postlight/mercury-parser');
 const he = require('he');
 const { registerExtractors } = require('../../extractors');
+const { isBotChallenge, feedFallback, BLOCKED_MESSAGE } = require('../../lib/blocked');
 
 // Register all custom extractors with Mercury Parser
 registerExtractors(Mercury);
@@ -10,6 +11,28 @@ const CORS_HEADERS = {
 	'Access-Control-Allow-Headers': 'Content-Type',
 	'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
+
+// Netlify caps request bodies at ~6 MB; leave room for the JSON envelope
+const MAX_PROVIDED_HTML = 5 * 1024 * 1024;
+
+/**
+ * Fetch the page like a regular desktop browser request.
+ */
+function fetchPage(gotScraping, url) {
+	return gotScraping({
+		url,
+		responseType: 'buffer',
+		headerGeneratorOptions: {
+			browsers: [
+				{ name: 'chrome', minVersion: 110 },
+				{ name: 'firefox', minVersion: 110 },
+			],
+			devices: ['desktop'],
+			locales: ['en-US', 'it-IT'],
+			operatingSystems: ['windows', 'linux', 'macos'],
+		},
+	});
+}
 
 /**
  * Repair mojibake - fix text where UTF-8 bytes were incorrectly decoded as ISO-8859-1
@@ -60,31 +83,54 @@ exports.handler = async (event) => {
 			};
 		}
 
-		console.log(`Fetching URL with got-scraping: ${url}`);
-
 		// Load got-scraping dynamically (ESM module)
 		const { gotScraping } = await import('got-scraping');
 
-		// Use got-scraping with default settings (auto-decodes based on headers/content)
-		const response = await gotScraping({
-			url,
-			responseType: 'buffer',
-			headerGeneratorOptions: {
-				browsers: [
-					{
-						name: 'chrome',
-						minVersion: 110,
-					},
-					{
-						name: 'firefox',
-						minVersion: 110,
-					}
-				],
-				devices: ['desktop'],
-				locales: ['en-US', 'it-IT'],
-				operatingSystems: ['windows', 'linux', 'macos'],
-			},
-		});
+		// Optional: HTML of the page as the user's own browser rendered it (e.g.
+		// shared from Safari). Used as-is instead of fetching the URL, so sites
+		// that block automated readers can still be saved in full.
+		const providedHtml = typeof body.html === 'string' && body.html.length > 0 ? body.html : null;
+		if (providedHtml && providedHtml.length > MAX_PROVIDED_HTML) {
+			return {
+				statusCode: 413,
+				headers: CORS_HEADERS,
+				body: JSON.stringify({ error: 'Page HTML is too large' }),
+			};
+		}
+
+		let response;
+		if (providedHtml) {
+			console.log(`Using HTML provided by the client for: ${url} (${providedHtml.length} chars)`);
+			response = {
+				statusCode: 200,
+				headers: { 'content-type': 'text/html; charset=utf-8' },
+				body: Buffer.from(providedHtml, 'utf8'),
+			};
+		} else {
+			console.log(`Fetching URL with got-scraping: ${url}`);
+			response = await fetchPage(gotScraping, url);
+		}
+
+		// Anti-bot challenge instead of the article: never save it as content.
+		// We don't try to get around it: fall back to the site's RSS feed, or
+		// tell the client to send the page from the user's own browser.
+		if (isBotChallenge({ statusCode: response.statusCode, headers: response.headers, html: response.body })) {
+			console.log(`Blocked by an anti-bot challenge (status ${response.statusCode})`);
+			const fallback = providedHtml ? null : await feedFallback(url, gotScraping);
+			if (fallback) {
+				console.log('Returning partial result from the site feed');
+				return {
+					statusCode: 200,
+					headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+					body: JSON.stringify(fallback),
+				};
+			}
+			return {
+				statusCode: 422,
+				headers: CORS_HEADERS,
+				body: JSON.stringify({ error: BLOCKED_MESSAGE, code: 'SITE_BLOCKED' }),
+			};
+		}
 
 		const content = response.body;
 
@@ -117,6 +163,7 @@ exports.handler = async (event) => {
 			html: htmlContent,
 			contentType: response.headers['content-type']
 		});
+		if (result && providedHtml) result.source = 'client_html';
 
 		// Post-processing for Sky Sport: Append Instagram embed if missing
 		if (url.includes('sports.sky.it') && result.content) {

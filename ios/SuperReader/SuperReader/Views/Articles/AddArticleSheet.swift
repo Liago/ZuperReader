@@ -192,6 +192,10 @@ struct AddArticleSheet: View {
     }
 
     private func previewMeta(_ result: ParseResult) -> String {
+        if result.partial == true {
+            // The site blocks automated readers: only the feed summary came back
+            return "Summary only · share from Safari for the full text"
+        }
         var parts: [String] = []
         if let wordCount = result.wordCount {
             parts.append("\(Int(ceil(Double(wordCount) / 200.0))) min read")
@@ -373,6 +377,8 @@ struct AddArticleSheet: View {
             let result = try await ArticleParser.shared.parseUrl(urlToUse)
             parseResult = result
             suggestedTags = TagSuggestionService.suggestedTags(for: result)
+        } catch ParserError.siteBlocked(let message) {
+            errorMessage = ParserError.siteBlocked(message: message).errorDescription
         } catch {
             errorMessage = "Couldn't load this link. Check the URL and try again."
         }

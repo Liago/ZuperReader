@@ -58,6 +58,28 @@ class ShareViewController: UIViewController {
             return
         }
 
+        // Shared from Safari: SharePreprocessor.js hands over the page HTML the
+        // user is already looking at, so the full text can be saved even when the
+        // site blocks automated readers.
+        let propertyListType = UTType.propertyList.identifier
+        if let pageAttachment = attachments.first(where: { $0.hasItemConformingToTypeIdentifier(propertyListType) }) {
+            pageAttachment.loadItem(forTypeIdentifier: propertyListType, options: nil) { item, _ in
+                let results = (item as? NSDictionary)?[NSExtensionJavaScriptPreprocessingResultsKey] as? [String: Any]
+                DispatchQueue.main.async {
+                    if let urlString = results?["url"] as? String, !urlString.isEmpty {
+                        self.saveArticle(url: urlString, html: results?["html"] as? String)
+                    } else {
+                        self.processURLAttachments(attachments)
+                    }
+                }
+            }
+            return
+        }
+
+        processURLAttachments(attachments)
+    }
+
+    private func processURLAttachments(_ attachments: [NSItemProvider]) {
         let groupItem = DispatchGroup()
         var foundUrl: URL?
 
@@ -118,7 +140,7 @@ class ShareViewController: UIViewController {
     
     // MARK: - Saving
     
-    private func saveArticle(url: String) {
+    private func saveArticle(url: String, html: String? = nil) {
         // Here we would typically use the Supabase SDK, but since we are in an extension
         // without access to the full app's Keychain context easily by default without AppGroups,
         // we can perform a direct API request or rely on a Shared App Group Database.
@@ -137,6 +159,10 @@ class ShareViewController: UIViewController {
         if !pendingUrls.contains(url) {
             pendingUrls.append(url)
             sharedDefaults.set(pendingUrls, forKey: "PendingSharedURLs")
+        }
+
+        if let html {
+            storePageHTML(html, for: url, appGroupIdentifier: appGroupIdentifier, defaults: sharedDefaults)
         }
         
         // Let the user know it was saved to the queue
@@ -162,6 +188,34 @@ class ShareViewController: UIViewController {
                 self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             }
         }
+    }
+
+    /// Saves the page HTML in the App Group container and records it in the
+    /// "PendingSharedHTML" map (URL → file name), read by the app in
+    /// ContentView.processSharedURLs. Best effort: without it the app falls
+    /// back to parsing the URL.
+    private func storePageHTML(_ html: String, for url: String, appGroupIdentifier: String, defaults: UserDefaults) {
+        // The parser API accepts up to 5 MB of HTML
+        guard let data = html.data(using: .utf8), data.count <= 5 * 1024 * 1024,
+              let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) else {
+            return
+        }
+
+        let directory = container.appendingPathComponent("SharedPages", isDirectory: true)
+        let fileName = UUID().uuidString + ".html"
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try data.write(to: directory.appendingPathComponent(fileName), options: .atomic)
+        } catch {
+            return
+        }
+
+        var pages = defaults.dictionary(forKey: "PendingSharedHTML") as? [String: String] ?? [:]
+        if let previous = pages[url] {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(previous))
+        }
+        pages[url] = fileName
+        defaults.set(pages, forKey: "PendingSharedHTML")
     }
 
     private func finishWithError(message: String) {

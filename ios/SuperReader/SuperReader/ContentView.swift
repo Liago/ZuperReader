@@ -68,14 +68,32 @@ struct ContentView: View {
         let pendingUrls = sharedDefaults.stringArray(forKey: "PendingSharedURLs") ?? []
         guard !pendingUrls.isEmpty else { return }
         
+        // Page HTML handed over by Safari (URL → file in the App Group, written by
+        // the share extension). Lets sites that block automated readers be saved in full.
+        let pendingPages = sharedDefaults.dictionary(forKey: "PendingSharedHTML") as? [String: String] ?? [:]
+        let pagesDirectory = FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier)?
+            .appendingPathComponent("SharedPages", isDirectory: true)
+
         // Clear the queue before processing to avoid duplicates if more are shared while parsing
         sharedDefaults.removeObject(forKey: "PendingSharedURLs")
-        
+        sharedDefaults.removeObject(forKey: "PendingSharedHTML")
+
         print("Processing \(pendingUrls.count) shared URLs...")
-        
+
         for urlString in pendingUrls {
+            var pageHTML: String?
+            var pageFile: URL?
+            if let fileName = pendingPages[urlString], let pagesDirectory {
+                pageFile = pagesDirectory.appendingPathComponent(fileName)
+                pageHTML = pageFile.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+            }
+            defer {
+                if let pageFile { try? FileManager.default.removeItem(at: pageFile) }
+            }
+
             do {
-                let parsedData = try await SupabaseService.shared.parseArticleUrl(urlString)
+                let parsedData = try await SupabaseService.shared.parseArticleUrl(urlString, html: pageHTML)
                 _ = try await SupabaseService.shared.saveArticle(parsedData: parsedData, userId: user.id.uuidString)
                 print("Successfully saved shared article: \(urlString)")
                 

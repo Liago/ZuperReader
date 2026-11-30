@@ -152,7 +152,10 @@ struct ParseResult: Codable {
     let datePublished: String?
     let domain: String?
     let wordCount: Int?
-    
+    /// True when the site blocked the parser and only the feed summary is
+    /// available (the full text needs the page shared from Safari).
+    var partial: Bool? = nil
+
     enum CodingKeys: String, CodingKey {
         case url
         case title
@@ -163,6 +166,7 @@ struct ParseResult: Codable {
         case datePublished = "date_published"
         case domain
         case wordCount = "word_count"
+        case partial
     }
 }
 

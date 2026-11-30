@@ -371,32 +371,8 @@ actor SupabaseService {
     }
 
     /// Parses an article URL using the parser API
-    func parseArticleUrl(_ url: String) async throws -> ParseResult {
-        guard let apiUrl = URL(string: SupabaseConfig.parseFunctionUrl) else {
-            throw SupabaseError.invalidUrl
-        }
-
-        var request = URLRequest(url: apiUrl)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        let body = ["url": url]
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
-
-        let (data, response) = try await URLSession.shared.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw SupabaseError.invalidResponse
-        }
-
-        guard httpResponse.statusCode == 200 else {
-            throw SupabaseError.parsingFailed
-        }
-
-        let decoder = JSONDecoder()
-        let parseResult = try decoder.decode(ParseResult.self, from: data)
-
-        return parseResult
+    func parseArticleUrl(_ url: String, html: String? = nil) async throws -> ParseResult {
+        try await ArticleParser.shared.parseUrl(url, html: html)
     }
     
     func deleteArticle(articleId: String) async throws {

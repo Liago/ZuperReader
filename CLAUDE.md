@@ -122,6 +122,20 @@ There is no app-side cleanup (the old Vercel cron was removed). DELETE does not 
 the database: after a big cleanup run `vacuum full analyze <table>;` manually from the
 SQL Editor. Check sizes with `web/supabase-db-size-diagnostics.sql`.
 
+## Sites that block automated readers
+
+Some sites answer the parser with an anti-bot challenge (e.g. Cloudflare "Just a
+moment...", header `cf-mitigated: challenge`). We never try to get around it
+(`parser-api/lib/blocked.js`):
+
+- `parse` detects the challenge and never saves it as content. It falls back to the
+  site's RSS feed (`partial: true`, `blocked: true`, summary + link to the original),
+  otherwise answers 422 `{ code: 'SITE_BLOCKED' }`.
+- `parse` also accepts `{ url, html }`: the HTML of the page the user opened in their own
+  browser. The iOS share extension sends it when sharing from Safari
+  (`SharePreprocessor.js` → App Group file `SharedPages/`, map `PendingSharedHTML`,
+  read in `ContentView.processSharedURLs`).
+
 ## Library protection
 
 On 2026-11-30 deleting 3 rows from the legacy `public.users` table (Table Editor) cascaded
