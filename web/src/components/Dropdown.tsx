@@ -44,17 +44,17 @@ export default function Dropdown({ value, onChange, options, disabled = false, c
 				onClick={() => !disabled && setIsOpen(!isOpen)}
 				disabled={disabled}
 				className={`
-					flex items-center justify-between w-full px-3 py-2 text-sm bg-white dark:bg-gray-700 
-					border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm 
-					text-gray-700 dark:text-gray-200 
-					focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500
+					flex items-center justify-between w-full px-3 py-2 text-sm bg-app-card 
+					border border-app-line rounded-full 
+					text-ink 
+					focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent
 					disabled:opacity-50 disabled:cursor-not-allowed
 					transition-all duration-200
 				`}
 			>
 				<span className="truncate">{selectedOption?.label || value}</span>
 				<svg
-					className={`w-4 h-4 ml-2 text-gray-400 transition-transform duration-200 ${isOpen ? 'transform rotate-180' : ''}`}
+					className={`w-4 h-4 ml-2 text-app-muted transition-transform duration-200 ${isOpen ? 'transform rotate-180' : ''}`}
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
@@ -64,7 +64,7 @@ export default function Dropdown({ value, onChange, options, disabled = false, c
 			</button>
 
 			{isOpen && (
-				<div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-60 overflow-auto origin-top-right animate-in fade-in zoom-in-95 duration-100">
+				<div className="absolute z-50 w-full mt-1 bg-app-card border border-app-line rounded-lg shadow-lg max-h-60 overflow-auto origin-top-right animate-in fade-in zoom-in-95 duration-100">
 					<div className="py-1">
 						{options.map((option) => (
 							<button
@@ -73,13 +73,13 @@ export default function Dropdown({ value, onChange, options, disabled = false, c
 								className={`
 									flex items-center w-full px-3 py-2 text-sm text-left
 									${value === option.value
-										? 'bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 font-medium'
-										: 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+										? 'bg-accent-100 text-accent-700 font-medium'
+										: 'text-ink hover:bg-app-hover'
 									}
 								`}
 							>
 								{value === option.value && (
-									<svg className="w-4 h-4 mr-2 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<svg className="w-4 h-4 mr-2 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
 									</svg>
 								)}

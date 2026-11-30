@@ -80,9 +80,9 @@ export default function QueuePage() {
 				</p>
 
 				{loading ? (
-					<div className="mt-6 h-64 animate-pulse rounded-[28px] border border-app-line bg-app-card" />
+					<div className="mt-6 h-64 animate-pulse rounded-2xl border border-app-line bg-app-card" />
 				) : queue.length === 0 ? (
-					<div className="mt-6 rounded-[28px] border border-app-line bg-app-card px-6 py-20 text-center">
+					<div className="mt-6 rounded-2xl border border-app-line bg-app-card px-6 py-20 text-center">
 						<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-app-surface">
 							<ListOrdered size={28} className="text-accent opacity-60" strokeWidth={1.75} />
 						</div>
@@ -92,7 +92,7 @@ export default function QueuePage() {
 						</p>
 					</div>
 				) : (
-					<div className="mt-6 overflow-hidden rounded-[28px] border border-app-line bg-app-card">
+					<div className="mt-6 overflow-hidden rounded-2xl border border-app-line bg-app-card">
 						{queue.map((item, index) => {
 							const first = index === 0;
 							return (

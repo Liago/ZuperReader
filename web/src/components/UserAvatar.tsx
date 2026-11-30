@@ -46,7 +46,7 @@ export default function UserAvatar({
 	// Fallback to initial
 	return (
 		<div
-			className={`${sizeClasses[size]} rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-semibold ${className}`}
+			className={`${sizeClasses[size]} rounded-full bg-accent flex items-center justify-center text-app-page font-semibold ${className}`}
 		>
 			{getInitial()}
 		</div>

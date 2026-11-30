@@ -59,11 +59,11 @@ export default function AISummaryModal({ isOpen, onClose, article, onSummaryUpda
 	return (
 		<div
 			className="fixed inset-0 z-50 grid place-items-center p-4"
-			style={{ background: 'rgba(32,30,29,.42)' }}
+			style={{ background: 'var(--app-scrim)' }}
 			onClick={onClose}
 		>
 			<div
-				className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-app-line bg-app-card [box-shadow:var(--shadow-modal)]"
+				className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[22px] border border-app-line bg-app-card [box-shadow:var(--shadow-modal)]"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* Header */}
@@ -140,7 +140,7 @@ export default function AISummaryModal({ isOpen, onClose, article, onSummaryUpda
 				{/* Content */}
 				<div className="flex-1 overflow-y-auto p-6">
 					{error && (
-						<div className="mb-4 rounded-[18px] border border-app-line p-4" style={{ background: 'var(--accent-100)' }}>
+						<div className="mb-4 rounded-[14px] border border-app-line p-4" style={{ background: 'var(--accent-100)' }}>
 							<p className="text-[13px] font-medium text-accent-800">{error}</p>
 						</div>
 					)}

@@ -8,143 +8,178 @@
    THEME VARIABLES
    ============================================ */
 
+/* ============================================
+   EDITORIAL TEAL DESIGN SYSTEM
+   Mirror of the iOS tokens in
+   ios/SuperReader/SuperReader/Core/Theme/Theme.swift (ColorTheme.colors).
+   Semantic tokens are rebound under [data-theme="dark"] and, for the
+   reader surface only, under [data-reader-theme="sepia"].
+   iOS name → CSS token: page → --app-page, rail → --app-rail,
+   card → --app-card, surface → --app-surface, text → --app-ink,
+   muted → --app-muted, line → --app-line, sink → --app-hover,
+   accent → --app-accent, accent200/700/800 → --accent-200/700/800,
+   accent2 → --app-sage (neutral slate: one hue only).
+   ============================================ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #16191a;
 
-  /* ============================================
-     ORGANIC DESIGN SYSTEM — light theme (default)
-     Source: docs/revamp/_ds/organic-…/styles.css + README token tables.
-     Semantic tokens are rebound under [data-theme="dark"] below.
-     ============================================ */
-  --app-page: #f5ead8;
-  --app-rail: #efe2ca;
-  --app-card: #fffaf1;
-  --app-surface: #ebddc5;
-  --app-line: rgba(32, 30, 29, 0.12);
-  --app-muted: rgba(32, 30, 29, 0.58);
-  --app-hover: rgba(32, 30, 29, 0.05);
-  --app-ink: #201e1d;
-  --app-accent: #c67139;
-  --app-sage: #7a8a5e;
+  /* Light — Editorial Teal */
+  --app-page: #ffffff;
+  --app-rail: #f7f8f8;
+  --app-card: #ffffff;
+  --app-surface: #f1f3f3;
+  --app-line: #e3e6e7;
+  /* #5F6668 is 5.9:1 on white (WCAG AA) */
+  --app-muted: #5f6668;
+  --app-hover: rgba(22, 25, 26, 0.04);
+  --app-ink: #16191a;
+  /* 6.4:1 on white; white text on it passes AA too */
+  --app-accent: #33666c;
+  /* Secondary voice: neutral slate (iOS accent2) */
+  --app-sage: #3e4447;
 
-  /* Tonal ramps (shared across themes — used for tinted fills) */
-  --accent-100: #fff2eb;
-  --accent-200: #ffe1d0;
-  --accent-300: #ffc6a5;
-  --accent-400: #f6a06b;
-  --accent-500: #d67f48;
-  --accent-600: #b2622d;
-  --accent-700: #8c491a;
-  --accent-800: #643312;
-  --accent-900: #402310;
+  /* Teal ramp (light). 500 = accent, 200/700/800 = iOS accent200/700/800 */
+  --accent-100: #eef4f4;
+  --accent-200: #dce7e8;
+  --accent-300: #b9cfd1;
+  --accent-400: #86a9ad;
+  --accent-500: #33666c;
+  --accent-600: #2f5f65;
+  --accent-700: #2f5f65;
+  --accent-800: #234a4f;
+  --accent-900: #1a383c;
 
-  --sage-100: #f0fae1;
-  --sage-200: #e1eecc;
-  --sage-300: #ccdbb2;
-  --sage-400: #aebf92;
-  --sage-500: #8fa073;
-  --sage-600: #728157;
-  --sage-700: #56633f;
-  --sage-800: #3d472b;
-  --sage-900: #272e1b;
+  /* Slate ramp (replaces the old sage ramp) */
+  --sage-100: #f7f8f8;
+  --sage-200: #f1f3f3;
+  --sage-300: #e3e6e7;
+  --sage-400: #a9b0b2;
+  --sage-500: #7a8285;
+  --sage-600: #5f6668;
+  --sage-700: #4a5153;
+  --sage-800: #3e4447;
+  --sage-900: #2b2f31;
 
-  /* Elevation — only three shadows ship in the revamp */
-  --shadow-card-hover: 0 12px 32px rgba(46, 43, 37, 0.16);
-  --shadow-modal: 0 24px 60px rgba(32, 30, 29, 0.28);
-  --shadow-shell: 0 1px 2px rgba(46, 43, 37, 0.08);
+  /* Elevation — neutral ink, used sparingly: cards rely on a 1px line,
+     only floating chrome and sheets cast a shadow. */
+  --shadow-card-hover: 0 8px 24px rgba(22, 25, 26, 0.08);
+  --shadow-modal: 0 24px 60px rgba(22, 25, 26, 0.18);
+  --shadow-shell: 0 1px 2px rgba(22, 25, 26, 0.06);
+
+  /* Radii — card 16, sheet 22, thumbnail 14, pill 999 */
+  --radius-card: 16px;
+  --radius-sheet: 22px;
+  --radius-thumb: 14px;
+  --radius-pill: 999px;
+
+  /* Scrim behind sheets and modals */
+  --app-scrim: rgba(22, 25, 26, 0.36);
 }
 
-/* Light Theme (Default) */
+/* Legacy bridge for screens still on the old app-* names */
 [data-theme="light"] {
-  --app-bg-primary: #ffffff;
-  --app-bg-secondary: #f9fafb;
-  --app-bg-gradient-from: #ffffff;
-  --app-bg-gradient-via: #ffffff;
-  --app-bg-gradient-to: #ffffff;
-  --app-text-primary: #111827;
-  --app-text-secondary: #6b7280;
-  --app-border: #e5e7eb;
-  --app-card-bg: rgba(255, 255, 255, 0.8);
-  --app-accent: #c67139;
+  --app-bg-primary: var(--app-page);
+  --app-bg-secondary: var(--app-rail);
+  --app-bg-gradient-from: var(--app-page);
+  --app-bg-gradient-via: var(--app-page);
+  --app-bg-gradient-to: var(--app-page);
+  --app-text-primary: var(--app-ink);
+  --app-text-secondary: var(--app-muted);
+  --app-border: var(--app-line);
+  --app-card-bg: var(--app-card);
 }
 
-/* Dark Theme */
+/* Dark — Editorial Teal */
 [data-theme="dark"] {
-  --app-bg-primary: #0f172a;
-  --app-bg-secondary: #1e293b;
-  --app-bg-gradient-from: #0f172a;
-  --app-bg-gradient-via: #1e293b;
-  --app-bg-gradient-to: #334155;
-  --app-text-primary: #f1f5f9;
-  --app-text-secondary: #cbd5e1;
-  --app-border: #334155;
-  --app-card-bg: rgba(30, 41, 59, 0.8);
+  --app-page: #0f1213;
+  --app-rail: #151a1b;
+  --app-card: #1b2022;
+  --app-surface: #1f2527;
+  --app-line: #2a3133;
+  --app-muted: #9aa3a5;
+  --app-hover: rgba(238, 241, 241, 0.05);
+  --app-ink: #eef1f1;
+  --app-accent: #7fb3b9;
+  --app-sage: #c5ccce;
 
-  /* Organic — dark theme (semantic tokens rebound; ramps inherited) */
-  --app-page: #23201c;
-  --app-rail: #1c1a17;
-  --app-card: #2b2823;
-  --app-surface: #332f28;
-  --app-line: rgba(243, 235, 223, 0.14);
-  --app-muted: rgba(243, 235, 223, 0.6);
-  --app-hover: rgba(243, 235, 223, 0.06);
-  --app-ink: #f3ebdf;
-  --app-accent: #e2975f;
-  --app-sage: #a9bd8c;
+  --accent-100: #17292b;
+  --accent-200: #1e3436;
+  --accent-300: #2a4a4d;
+  --accent-400: #4f7f84;
+  --accent-500: #7fb3b9;
+  --accent-600: #9cc6cb;
+  --accent-700: #9cc6cb;
+  --accent-800: #b9d8db;
+  --accent-900: #d5e8ea;
+
+  --sage-100: #151a1b;
+  --sage-200: #232a2c;
+  --sage-300: #2a3133;
+  --sage-400: #4a5356;
+  --sage-500: #7a8487;
+  --sage-600: #9aa3a5;
+  --sage-700: #c5ccce;
+  --sage-800: #dde2e3;
+  --sage-900: #eef1f1;
+
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --shadow-shell: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --app-scrim: rgba(0, 0, 0, 0.55);
+
+  --app-bg-primary: var(--app-page);
+  --app-bg-secondary: var(--app-rail);
+  --app-bg-gradient-from: var(--app-page);
+  --app-bg-gradient-via: var(--app-page);
+  --app-bg-gradient-to: var(--app-page);
+  --app-text-primary: var(--app-ink);
+  --app-text-secondary: var(--app-muted);
+  --app-border: var(--app-line);
+  --app-card-bg: var(--app-card);
 }
 
-/* Ocean Theme */
-[data-theme="ocean"] {
-  --app-bg-primary: #f0f9ff;
-  --app-bg-secondary: #e0f2fe;
-  --app-bg-gradient-from: #ecfeff;
-  --app-bg-gradient-via: #cffafe;
-  --app-bg-gradient-to: #a5f3fc;
-  --app-text-primary: #164e63;
-  --app-text-secondary: #0e7490;
-  --app-border: #a5f3fc;
-  --app-card-bg: rgba(240, 249, 255, 0.8);
-  --app-accent: #0891b2;
+/* Sepia — reader only (iOS: Reading preferences → Theme). Applied to the
+   reader container, never to the whole app. */
+[data-reader-theme="sepia"] {
+  --app-page: #f4ecdd;
+  --app-rail: #ede2cc;
+  --app-card: #f8f2e6;
+  --app-surface: #ede2cc;
+  --app-line: rgba(59, 50, 38, 0.14);
+  --app-muted: rgba(59, 50, 38, 0.72);
+  --app-hover: rgba(59, 50, 38, 0.05);
+  --app-ink: #3b3226;
+  --app-accent: #2f5f65;
+  --app-sage: #4f4536;
+  --accent-100: #e6e4d6;
+  --accent-200: #d9e0d5;
+  --accent-600: #234a4f;
+  --accent-700: #234a4f;
+  --accent-800: #1a383c;
+  background-color: var(--app-page);
+  color: var(--app-ink);
 }
 
-/* Forest Theme */
-[data-theme="forest"] {
-  --app-bg-primary: #f0fdf4;
-  --app-bg-secondary: #dcfce7;
-  --app-bg-gradient-from: #f0fdf4;
-  --app-bg-gradient-via: #dcfce7;
-  --app-bg-gradient-to: #bbf7d0;
-  --app-text-primary: #14532d;
-  --app-text-secondary: #166534;
-  --app-border: #bbf7d0;
-  --app-card-bg: rgba(240, 253, 244, 0.8);
-  --app-accent: #16a34a;
-}
-
-/* Sunset Theme */
-[data-theme="sunset"] {
-  --app-bg-primary: #faf5ff;
-  --app-bg-secondary: #f3e8ff;
-  --app-bg-gradient-from: #faf5ff;
-  --app-bg-gradient-via: #f3e8ff;
-  --app-bg-gradient-to: #e9d5ff;
-  --app-text-primary: #581c87;
-  --app-text-secondary: #7c3aed;
-  --app-border: #e9d5ff;
-  --app-card-bg: rgba(250, 245, 255, 0.8);
-  --app-accent: #a855f7;
+/* Increase Contrast (iOS: ThemeColors.increasedContrast) */
+@media (prefers-contrast: more) {
+  :root {
+    --app-muted: rgba(22, 25, 26, 0.82);
+    --app-line: rgba(22, 25, 26, 0.32);
+    --app-accent: #234a4f;
+  }
+  [data-theme="dark"] {
+    --app-muted: rgba(238, 241, 241, 0.82);
+    --app-line: rgba(238, 241, 241, 0.32);
+    --app-accent: #a9d0d5;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
-  --font-roboto: var(--font-roboto);
-  --font-lato: var(--font-lato);
-  --font-open-sans: var(--font-open-sans);
-  --font-ubuntu: var(--font-ubuntu);
 
   /* Organic — expose semantic tokens + ramps as Tailwind utilities */
   --color-app-page: var(--app-page);
@@ -178,33 +213,45 @@
   --color-sage-800: var(--sage-800);
   --color-sage-900: var(--sage-900);
 
-  --font-heading: var(--font-caprasimo);
-  --font-body: var(--font-figtree);
-}
+  /* Editorial Teal sets every UI string in one face: Inter on the web,
+     SF Pro on iOS. Bundled reader faces are used only by article bodies. */
+  --font-heading: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-reader-serif: var(--font-lora);
+  --font-reader-sans: var(--font-figtree);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-card: 16px;
+  --radius-sheet: 22px;
+  --radius-thumb: 14px;
 }
 
 body {
   background: var(--app-page);
   color: var(--app-ink);
-  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
 }
 
-/* Organic — global helpers used by the revamped surfaces */
+/* Title face: Inter bold, slightly tightened (iOS Typography.display).
+   In the components layer so explicit weight utilities still win. */
+@layer components {
+  .font-heading {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Editorial Teal shows images in full color (the Organic "washed" filter
+   is gone); the class is kept as a no-op for existing call sites. */
 .washed {
-  filter: saturate(0.6) contrast(0.85) brightness(1.1) opacity(0.94);
+  filter: none;
 }
 
 .text-pretty {
   text-wrap: pretty;
 }
 
-/* Organic mandates a visible focus ring on every interactive element */
+/* Visible focus ring on every interactive element */
 :focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
@@ -248,7 +295,7 @@ input[type="range"].slider::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #ec4899;
+  background: var(--app-accent);
   cursor: pointer;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: all 0.2s ease;
@@ -263,7 +310,7 @@ input[type="range"].slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #ec4899;
+  background: var(--app-accent);
   cursor: pointer;
   border: none;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -347,7 +394,7 @@ input[type="range"].slider::-moz-range-thumb:hover {
 }
 
 .video-placeholder-wrapper:focus-visible .video-placeholder {
-  outline: 2px solid var(--app-accent, #9333ea);
+  outline: 2px solid var(--app-accent);
   outline-offset: 4px;
 }
 
@@ -378,7 +425,8 @@ input[type="range"].slider::-moz-range-thumb:hover {
 .html-chunk figure,
 .html-chunk .wp-caption,
 .html-chunk div[id^="attachment_"] {
-  @apply rounded-xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg my-8 transition-all duration-300 hover:shadow-xl mx-auto max-w-full;
+  @apply overflow-hidden border border-app-line bg-app-card my-8 transition-all duration-300 mx-auto max-w-full;
+  border-radius: var(--radius-thumb);
   break-inside: avoid;
 }
 
@@ -394,7 +442,7 @@ input[type="range"].slider::-moz-range-thumb:hover {
 .html-chunk figcaption,
 .html-chunk .wp-caption-text,
 .html-chunk div[id^="attachment_"] > p:not(:first-child) { /* Targeting paragraph after image */
-  @apply !p-4 !text-sm !text-gray-600 dark:!text-gray-300 !text-center !font-medium !leading-relaxed !bg-gray-50/50 dark:!bg-slate-800/50 !border-t !border-gray-100 dark:!border-slate-700/50 !m-0;
+  @apply !p-4 !text-sm !text-app-muted !text-center !font-medium !leading-relaxed !bg-app-rail !border-t !border-app-line !m-0;
 }
 
 /* Specific fix for the user's screenshot structure where explicit height/width might interfere */
@@ -427,14 +475,14 @@ input[type="range"].slider::-moz-range-thumb:hover {
   margin: 2.25em auto !important;
   overflow: hidden;
   border: 1px solid var(--app-line);
-  border-radius: 18px;
+  border-radius: var(--radius-thumb);
   background: var(--app-card);
-  box-shadow: 0 1px 2px rgba(32, 30, 29, 0.06), 0 8px 24px -12px rgba(32, 30, 29, 0.18);
+  box-shadow: none;
 }
 
 /* Keep the shadow steady: .html-chunk cards grow it on hover */
 .public-article figure:hover {
-  box-shadow: 0 1px 2px rgba(32, 30, 29, 0.06), 0 8px 24px -12px rgba(32, 30, 29, 0.18);
+  box-shadow: none;
 }
 
 .public-article figure img {
@@ -448,7 +496,7 @@ input[type="range"].slider::-moz-range-thumb:hover {
   margin: 0 !important;
   padding: 0.85em 1.1em 0.95em 1.1em !important;
   border-top: 1px solid var(--app-line) !important;
-  background: var(--app-card) !important;
+  background: var(--app-rail) !important;
   color: var(--app-muted) !important;
   font-family: var(--font-body);
   font-size: 0.72em !important;

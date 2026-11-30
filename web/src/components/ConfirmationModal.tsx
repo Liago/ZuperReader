@@ -47,32 +47,32 @@ export default function ConfirmationModal({
 
 	return (
 		<div
-			className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
+			className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--app-scrim)] animate-fadeIn"
 			onClick={onClose}
 		>
 			<div
-				className="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden transform transition-all animate-scaleIn border border-gray-100 dark:border-gray-700"
+				className="relative w-full max-w-md bg-app-card rounded-[22px] [box-shadow:var(--shadow-modal)] overflow-hidden transform transition-all animate-scaleIn border border-app-line"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* Header */}
 				<div className="p-6 pb-0">
-					<h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+					<h3 className="text-xl font-bold text-ink">
 						{title}
 					</h3>
 				</div>
 
 				{/* Content */}
 				<div className="p-6">
-					<p className="text-gray-600 dark:text-gray-300">
+					<p className="text-app-muted">
 						{message}
 					</p>
 				</div>
 
 				{/* Footer / Actions */}
-				<div className="px-6 py-4 bg-gray-50 dark:bg-gray-800/50 flex justify-end gap-3 border-t border-gray-100 dark:border-gray-700">
+				<div className="px-6 py-4 bg-app-surface flex justify-end gap-3 border-t border-app-line">
 					<button
 						onClick={onClose}
-						className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors"
+						className="px-4 py-2 text-sm font-medium text-ink bg-app-card border border-app-line rounded-full hover:bg-app-hover focus:outline-none focus:ring-2 focus:ring-accent transition-colors"
 					>
 						{cancelText}
 					</button>
@@ -84,7 +84,7 @@ export default function ConfirmationModal({
 						className={`px-4 py-2 text-sm font-medium text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors ${
 							isDestructive
 								? 'bg-red-600 hover:bg-red-700 focus:ring-red-500'
-								: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500'
+								: 'bg-accent hover:bg-accent-600 focus:ring-accent'
 						}`}
 					>
 						{confirmText}

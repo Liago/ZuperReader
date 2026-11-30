@@ -9,7 +9,10 @@ import { Article } from '../../../lib/supabase';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useReadingPreferences } from '../../../contexts/ReadingPreferencesContext';
 import AppShell from '../../../components/shell/AppShell';
-import ReadingSheet from '../../../components/ReadingSheet';
+import ReadingSheet, { lineHeightFor } from '../../../components/ReadingSheet';
+import { useReaderSepia } from '../../../hooks/useReaderSepia';
+import { readerFontStack } from '../../../lib/readerFonts';
+import { useTheme } from '../../../contexts/ThemeContext';
 import LinkPreviewModal from '../../../components/LinkPreviewModal';
 import VideoModal from '../../../components/VideoModal';
 import VideoPlaceholder, { VideoInfo, extractVideoInfo } from '../../../components/VideoPlaceholder';
@@ -54,7 +57,9 @@ export default function ArticleReaderPage() {
 	const saveProgressTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
 	const id = params?.id as string;
-	const isSerif = preferences.fontFamily === 'serif';
+	const [readerSepia] = useReaderSepia();
+	const { resolvedTheme } = useTheme();
+	const sepiaActive = readerSepia && resolvedTheme !== 'dark';
 
 	const getFontSizeStyle = () => {
 		if (preferences.fontSize <= 14) return 'prose-sm';
@@ -63,15 +68,6 @@ export default function ArticleReaderPage() {
 		return 'prose-xl';
 	};
 
-	const getLineHeightClass = () => {
-		switch (preferences.lineHeight) {
-			case 'compact': return 'leading-snug';
-			case 'normal': return 'leading-normal';
-			case 'relaxed': return 'leading-relaxed';
-			case 'loose': return 'leading-loose';
-			default: return 'leading-relaxed';
-		}
-	};
 
 	// Save reading progress with debouncing (save after 2 seconds of no change)
 	const handleProgressChange = useCallback((progress: number) => {
@@ -450,13 +446,14 @@ export default function ArticleReaderPage() {
 
 	const proseStyle: React.CSSProperties & Record<string, string> = {
 		fontSize: `${preferences.fontSize}px`,
-		fontFamily: isSerif ? 'Georgia, serif' : 'var(--font-body)',
+		fontFamily: readerFontStack(preferences.fontFamily),
+		lineHeight: String(lineHeightFor(preferences.lineHeight)),
 		'--tw-prose-body': 'var(--app-ink)',
 		'--tw-prose-headings': 'var(--app-ink)',
 		'--tw-prose-links': 'var(--app-accent)',
 		'--tw-prose-bold': 'var(--app-ink)',
 		'--tw-prose-quotes': 'var(--app-muted)',
-		'--tw-prose-quote-borders': 'var(--app-sage)',
+		'--tw-prose-quote-borders': 'var(--app-accent)',
 		'--tw-prose-bullets': 'var(--app-muted)',
 		'--tw-prose-counters': 'var(--app-muted)',
 		'--tw-prose-code': 'var(--app-ink)',
@@ -465,10 +462,11 @@ export default function ArticleReaderPage() {
 	};
 
 	const circleBtn =
-		'flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full border border-app-line text-app-muted transition-colors hover:bg-app-hover hover:text-ink';
+		'flex h-9 w-9 flex-none items-center justify-center rounded-full border border-app-line text-ink transition-colors hover:bg-app-hover';
 
 	return (
 		<AppShell hideSidebar={focus} documentScroll>
+			<div data-reader-theme={sepiaActive ? 'sepia' : undefined} className="min-h-dvh">
 			{/* Top bar (sticky) */}
 			<div className="sticky top-0 z-30 bg-app-page">
 				{/* Progress */}
@@ -601,7 +599,7 @@ export default function ArticleReaderPage() {
 					{/* Content */}
 					<div
 						ref={articleContentRef}
-						className={`prose ${getFontSizeStyle()} ${getLineHeightClass()} mt-8 max-w-none prose-headings:font-heading prose-a:no-underline hover:prose-a:underline prose-img:rounded-2xl prose-blockquote:border-l-[3px] prose-blockquote:not-italic prose-blockquote:pl-5 prose-blockquote:font-normal`}
+						className={`prose ${getFontSizeStyle()} mt-8 max-w-none prose-headings:font-heading prose-a:no-underline hover:prose-a:underline prose-img:rounded-[14px] prose-blockquote:border-l-[3px] prose-blockquote:not-italic prose-blockquote:pl-5 prose-blockquote:font-normal`}
 						style={proseStyle}
 					>
 						{contentParts}
@@ -643,7 +641,7 @@ export default function ArticleReaderPage() {
 							)}
 
 							{/* Summary */}
-							<div className="rounded-[22px] border border-app-line bg-app-card p-4">
+							<div className="rounded-2xl border border-app-line bg-app-card p-4">
 								<div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-app-muted">
 									Summary
 								</div>
@@ -662,6 +660,8 @@ export default function ArticleReaderPage() {
 						</div>
 					</aside>
 				)}
+			</div>
+
 			</div>
 
 			{/* Reading side sheet */}
@@ -694,11 +694,11 @@ export default function ArticleReaderPage() {
 			{showDeleteConfirm && (
 				<div
 					className="fixed inset-0 z-50 grid place-items-center p-4"
-					style={{ background: 'rgba(32,30,29,.42)' }}
+					style={{ background: 'var(--app-scrim)' }}
 					onClick={() => setShowDeleteConfirm(false)}
 				>
 					<div
-						className="w-full max-w-[440px] rounded-[28px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
+						className="w-full max-w-[440px] rounded-[22px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
 						onClick={(e) => e.stopPropagation()}
 					>
 						<h2 className="font-heading text-[24px] text-ink">Delete article</h2>

@@ -326,7 +326,7 @@ export default function FeedList({ feedUrl, feedId, userId, onFeedUpdated, onBac
 
 			{/* Empty State */}
 			{filteredItems.length === 0 && (
-				<div className="rounded-[28px] border border-app-line bg-app-card px-6 py-16 text-center">
+				<div className="rounded-2xl border border-app-line bg-app-card px-6 py-16 text-center">
 					<p className="font-heading text-[21px] text-ink">No new articles</p>
 					<p className="mt-1.5 text-[13.5px] text-app-muted">
 						{showReadArticles ? "You've read everything in this feed." : 'There are no unread articles in this feed.'}

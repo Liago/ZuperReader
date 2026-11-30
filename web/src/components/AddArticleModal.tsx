@@ -110,11 +110,11 @@ export default function AddArticleModal({ isOpen, onClose, userId, onArticleAdde
 	return (
 		<div
 			className="fixed inset-0 z-50 grid place-items-center p-4"
-			style={{ background: 'rgba(32,30,29,.42)' }}
+			style={{ background: 'var(--app-scrim)' }}
 			onClick={handleClose}
 		>
 			<div
-				className="w-full max-w-[520px] rounded-[28px] border border-app-line bg-app-card p-5 [box-shadow:var(--shadow-modal)] sm:p-7"
+				className="w-full max-w-[520px] rounded-[22px] border border-app-line bg-app-card p-5 [box-shadow:var(--shadow-modal)] sm:p-7"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* Header */}
@@ -160,7 +160,7 @@ export default function AddArticleModal({ isOpen, onClose, userId, onArticleAdde
 					{/* Clipboard suggestion */}
 					{showClipboardPrompt && clipboardUrl && (
 						<div
-							className="mt-3 flex items-center gap-3 rounded-[20px] border p-3"
+							className="mt-3 flex items-center gap-3 rounded-2xl border p-3"
 							style={{ background: 'var(--accent-100)', borderColor: 'var(--accent-300)' }}
 						>
 							<ClipboardCheck size={18} strokeWidth={2.75} className="flex-none text-accent" />
@@ -180,7 +180,7 @@ export default function AddArticleModal({ isOpen, onClose, userId, onArticleAdde
 
 					{/* Loading progress */}
 					{loading && (
-						<div className="mt-4 rounded-[18px] border border-app-line bg-app-surface p-4">
+						<div className="mt-4 rounded-[14px] border border-app-line bg-app-surface p-4">
 							<p className="text-[13px] font-medium text-ink">
 								{parsingStep === 'parsing' && 'Fetching article…'}
 								{parsingStep === 'saving' && 'Saving to your library…'}
@@ -196,7 +196,7 @@ export default function AddArticleModal({ isOpen, onClose, userId, onArticleAdde
 
 					{/* Error */}
 					{error && (
-						<div className="mt-4 flex items-start justify-between gap-3 rounded-[18px] border border-app-line p-4" style={{ background: 'var(--accent-100)' }}>
+						<div className="mt-4 flex items-start justify-between gap-3 rounded-[14px] border border-app-line p-4" style={{ background: 'var(--accent-100)' }}>
 							<p className="text-[13px] font-medium text-accent-800">{error}</p>
 							<button type="button" onClick={() => setError('')} className="flex-none text-accent-800/70 hover:text-accent-800">
 								<X size={16} strokeWidth={2.75} />

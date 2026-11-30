@@ -87,7 +87,7 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 			// Headers
 			if (line.startsWith('### ')) {
 				return (
-					<h3 key={idx} className="text-xl font-bold mt-6 mb-3 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+					<h3 key={idx} className="text-xl font-bold mt-6 mb-3 text-ink">
 						{line.replace('### ', '')}
 					</h3>
 				);
@@ -98,7 +98,7 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 				<p key={idx} className="mb-2">
 					{parts.map((part, i) => {
 						if (part.startsWith('**') && part.endsWith('**')) {
-							return <strong key={i} className="font-semibold text-purple-700 dark:text-purple-300">{part.slice(2, -2)}</strong>;
+							return <strong key={i} className="font-semibold text-accent-700">{part.slice(2, -2)}</strong>;
 						}
 						return <span key={i}>{part}</span>;
 					})}
@@ -108,37 +108,37 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 	};
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-			<div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
+		<div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--app-scrim)] p-4">
+			<div className="bg-app-card rounded-[22px] [box-shadow:var(--shadow-modal)] w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
 				{/* Header */}
-				<div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-800">
+				<div className="flex items-center justify-between p-6 border-b border-app-line bg-accent-100">
 					<div>
-						<h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">
+						<h2 className="text-2xl font-bold text-ink">
 							Riassunto Articoli
 						</h2>
-						<p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+						<p className="text-sm text-app-muted mt-1">
 							Analisi della tua attività di lettura
 						</p>
 					</div>
 					<button
 						onClick={onClose}
-						className="p-2 rounded-full hover:bg-white/50 dark:hover:bg-gray-700 transition-all"
+						className="p-2 rounded-full hover:bg-white/50 transition-all"
 						title="Chiudi (Esc)"
 					>
-						<svg className="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<svg className="w-6 h-6 text-app-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
 						</svg>
 					</button>
 				</div>
 
 				{/* Period Selector */}
-				<div className="flex gap-3 p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+				<div className="flex gap-3 p-4 border-b border-app-line bg-app-surface">
 					<button
 						onClick={() => setPeriod(7)}
 						className={`flex-1 px-4 py-2 rounded-lg font-medium transition-all ${
 							period === 7
-								? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md'
-								: 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
+								? 'bg-accent text-app-page shadow-md'
+								: 'bg-app-card text-ink hover:bg-app-hover'
 						}`}
 					>
 						Ultimi 7 giorni
@@ -147,8 +147,8 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 						onClick={() => setPeriod(30)}
 						className={`flex-1 px-4 py-2 rounded-lg font-medium transition-all ${
 							period === 30
-								? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md'
-								: 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
+								? 'bg-accent text-app-page shadow-md'
+								: 'bg-app-card text-ink hover:bg-app-hover'
 						}`}
 					>
 						Ultimi 30 giorni
@@ -159,8 +159,8 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 				<div className="flex-1 overflow-y-auto p-6">
 					{loading ? (
 						<div className="flex flex-col items-center justify-center py-12">
-							<div className="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
-							<p className="text-gray-600 dark:text-gray-400 mt-4">Caricamento...</p>
+							<div className="w-12 h-12 border-4 border-accent-200 border-t-accent rounded-full animate-spin"></div>
+							<p className="text-app-muted mt-4">Caricamento...</p>
 						</div>
 					) : error ? (
 						<div className="text-center py-12">
@@ -168,40 +168,40 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 						</div>
 					) : articles.length === 0 ? (
 						<div className="text-center py-12">
-							<svg className="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<svg className="w-16 h-16 mx-auto text-app-muted mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
 							</svg>
-							<p className="text-gray-600 dark:text-gray-400 text-lg">
+							<p className="text-app-muted text-lg">
 								Nessun articolo salvato negli ultimi {period} giorni
 							</p>
 						</div>
 					) : (
 						<div className="space-y-8">
 							{/* Summary Section */}
-							<div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-800 rounded-xl p-6 border border-purple-200 dark:border-gray-700">
+							<div className="bg-accent-100 rounded-xl p-6 border border-accent-200">
 								<div className="flex items-center gap-2 mb-4">
-									<svg className="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<svg className="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
 									</svg>
-									<h3 className="text-xl font-bold text-gray-900 dark:text-white">Riepilogo</h3>
+									<h3 className="text-xl font-bold text-ink">Riepilogo</h3>
 								</div>
-								<div className="text-gray-700 dark:text-gray-300 leading-relaxed">
+								<div className="text-ink leading-relaxed">
 									{renderSummary(summary)}
 								</div>
 
 								{/* Narrative Summary Section */}
-								<div className="mt-8 pt-6 border-t border-purple-200 dark:border-gray-700">
+								<div className="mt-8 pt-6 border-t border-accent-200">
 									<div className="flex items-center justify-between mb-4">
 										<div className="flex items-center gap-2">
-											<svg className="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+											<svg className="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 												<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
 											</svg>
-											<h3 className="text-lg font-bold text-gray-900 dark:text-white">Racconto del periodo</h3>
+											<h3 className="text-lg font-bold text-ink">Racconto del periodo</h3>
 										</div>
 										{!narrativeSummary && !isGeneratingNarrative && (
 											<button
 												onClick={handleGenerateNarrative}
-												className="px-4 py-2 text-sm font-medium bg-white dark:bg-gray-700 text-purple-600 dark:text-purple-300 rounded-lg border border-purple-200 dark:border-gray-600 hover:bg-purple-50 dark:hover:bg-gray-600 transition-all flex items-center gap-2"
+												className="px-4 py-2 text-sm font-medium bg-app-card text-accent rounded-full border border-accent-200 hover:bg-accent-100 transition-all flex items-center gap-2"
 											>
 												<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 													<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -213,10 +213,10 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 
 									{isGeneratingNarrative ? (
 										<div className="animate-pulse space-y-3">
-											<div className="h-4 bg-purple-100 dark:bg-gray-700 rounded w-full"></div>
-											<div className="h-4 bg-purple-100 dark:bg-gray-700 rounded w-11/12"></div>
-											<div className="h-4 bg-purple-100 dark:bg-gray-700 rounded w-full"></div>
-											<div className="flex items-center gap-2 text-sm text-purple-600 mt-2">
+											<div className="h-4 bg-accent-100 rounded w-full"></div>
+											<div className="h-4 bg-accent-100 rounded w-11/12"></div>
+											<div className="h-4 bg-accent-100 rounded w-full"></div>
+											<div className="flex items-center gap-2 text-sm text-accent mt-2">
 												<svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
 													<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
 													<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -226,14 +226,14 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 										</div>
 									) : narrativeSummary ? (
 										<div className="prose prose-purple dark:prose-invert max-w-none">
-											<div className="p-4 bg-white/50 dark:bg-gray-900/30 rounded-lg italic text-gray-700 dark:text-gray-300 leading-relaxed border border-purple-100 dark:border-gray-700">
+											<div className="p-4 bg-white/50 rounded-lg italic text-ink leading-relaxed border border-accent-200">
 												{narrativeSummary.split('\n\n').map((para, idx) => (
 													<p key={idx} className="mb-4 last:mb-0">{para}</p>
 												))}
 											</div>
 										</div>
 									) : (
-										<p className="text-sm text-gray-500 italic">
+										<p className="text-sm text-app-muted italic">
 											Genera un riassunto discorsivo che collega gli argomenti dei tuoi articoli recenti in una narrazione fluida.
 										</p>
 									)}
@@ -244,10 +244,10 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 							{/* Articles Grid */}
 							<div>
 								<div className="flex items-center gap-2 mb-4">
-									<svg className="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<svg className="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
 									</svg>
-									<h3 className="text-xl font-bold text-gray-900 dark:text-white">
+									<h3 className="text-xl font-bold text-ink">
 										I tuoi articoli ({articles.length})
 									</h3>
 								</div>
@@ -257,11 +257,11 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 										<Link
 											key={article.id}
 											href={`/articles/${article.id}`}
-											className="group bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-200"
+											className="group bg-app-card rounded-xl overflow-hidden border border-app-line hover:shadow-lg hover:scale-[1.02] transition-all duration-200"
 										>
 											{/* Image */}
 											{article.image_url ? (
-												<div className="aspect-video bg-gray-200 dark:bg-gray-700 overflow-hidden">
+												<div className="aspect-video bg-app-line overflow-hidden">
 													<img
 														src={article.image_url}
 														alt={article.title}
@@ -269,8 +269,8 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 													/>
 												</div>
 											) : (
-												<div className="aspect-video bg-gradient-to-br from-purple-100 to-pink-100 dark:from-gray-700 dark:to-gray-600 flex items-center justify-center">
-													<svg className="w-12 h-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+												<div className="aspect-video bg-accent-100 flex items-center justify-center">
+													<svg className="w-12 h-12 text-app-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 														<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
 													</svg>
 												</div>
@@ -278,18 +278,18 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 
 											{/* Content */}
 											<div className="p-4">
-												<h4 className="font-semibold text-gray-900 dark:text-white line-clamp-2 mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+												<h4 className="font-semibold text-ink line-clamp-2 mb-2 group-hover:text-accent transition-colors">
 													{article.title}
 												</h4>
 
 												{article.excerpt && (
-													<p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mb-3">
+													<p className="text-sm text-app-muted line-clamp-2 mb-3">
 														{article.excerpt}
 													</p>
 												)}
 
 												{/* Meta Info */}
-												<div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-500">
+												<div className="flex items-center justify-between text-xs text-app-muted">
 													<div className="flex items-center gap-2">
 														{article.domain && (
 															<span className="flex items-center gap-1">
@@ -318,8 +318,8 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 														article.reading_status === 'completed'
 															? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
 															: article.reading_status === 'reading'
-															? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'
-															: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+															? 'bg-accent-100 text-accent-700'
+															: 'bg-app-surface text-ink'
 													}`}>
 														{article.reading_status === 'completed' ? 'Completato' :
 														 article.reading_status === 'reading' ? 'In lettura' : 'Da leggere'}
@@ -337,13 +337,13 @@ export default function ArticleSummaryModal({ isOpen, onClose, userId }: Article
 														{article.tags.slice(0, 3).map((tag, idx) => (
 															<span
 																key={idx}
-																className="text-xs px-2 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded"
+																className="text-xs px-2 py-0.5 bg-accent-100 text-accent-700 rounded"
 															>
 																#{tag}
 															</span>
 														))}
 														{article.tags.length > 3 && (
-															<span className="text-xs text-gray-500">+{article.tags.length - 3}</span>
+															<span className="text-xs text-app-muted">+{article.tags.length - 3}</span>
 														)}
 													</div>
 												)}

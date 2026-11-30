@@ -98,8 +98,8 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 	};
 
 	return (
-		<div className="mt-8 border-t border-gray-200 dark:border-slate-700 pt-8">
-			<h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+		<div className="mt-8 border-t border-app-line pt-8">
+			<h2 className="text-2xl font-bold mb-6 text-ink">
 				Comments ({comments.length})
 			</h2>
 
@@ -109,7 +109,7 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 					value={newComment}
 					onChange={(e) => setNewComment(e.target.value)}
 					placeholder="Write a comment..."
-					className="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-gray-900 dark:text-gray-100 bg-white dark:bg-slate-800 placeholder-gray-400 dark:placeholder-gray-500"
+					className="w-full px-4 py-3 border border-app-line rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent resize-none text-ink bg-app-card placeholder:text-app-muted"
 					rows={3}
 					disabled={loading}
 				/>
@@ -117,7 +117,7 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 					<button
 						type="submit"
 						disabled={loading || !newComment.trim()}
-						className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+						className="px-6 py-2 bg-accent text-app-page rounded-lg hover:bg-accent-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 					>
 						{loading ? 'Posting...' : 'Post Comment'}
 					</button>
@@ -127,10 +127,10 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 			{/* Comments List */}
 			<div className="space-y-4">
 				{comments.length === 0 ? (
-					<p className="text-gray-500 dark:text-gray-400 text-center py-8">No comments yet. Be the first to comment!</p>
+					<p className="text-app-muted text-center py-8">No comments yet. Be the first to comment!</p>
 				) : (
 					comments.map((comment) => (
-						<div key={comment.id} className="bg-gray-50 dark:bg-slate-800 rounded-lg p-4">
+						<div key={comment.id} className="bg-app-surface rounded-lg p-4">
 							<div className="flex items-start justify-between mb-2">
 								<div className="flex-1">
 									<div className="flex items-center gap-2 mb-1">
@@ -139,11 +139,11 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 											displayName={comment.author_display_name}
 											size="xs"
 										/>
-										<span className="font-medium text-gray-900 dark:text-gray-100">
+										<span className="font-medium text-ink">
 											{comment.author_display_name || 'Anonymous'}
 										</span>
 									</div>
-									<p className="text-sm text-gray-500 dark:text-gray-400">
+									<p className="text-sm text-app-muted">
 										{new Date(comment.created_at).toLocaleDateString('en-US', {
 											year: 'numeric',
 											month: 'long',
@@ -157,7 +157,7 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 									<div className="flex gap-2">
 										<button
 											onClick={() => startEditing(comment)}
-											className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 text-sm font-medium"
+											className="text-accent hover:text-accent-800 text-sm font-medium"
 										>
 											Edit
 										</button>
@@ -176,26 +176,26 @@ export default function CommentsSection({ articleId, userId }: CommentsSectionPr
 									<textarea
 										value={editContent}
 										onChange={(e) => setEditContent(e.target.value)}
-										className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-gray-900 dark:text-gray-100 bg-white dark:bg-slate-700"
+										className="w-full px-3 py-2 border border-app-line rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent resize-none text-ink bg-app-card"
 										rows={3}
 									/>
 									<div className="mt-2 flex gap-2">
 										<button
 											onClick={() => handleEditComment(comment.id)}
-											className="px-4 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
+											className="px-4 py-1 bg-accent text-app-page rounded hover:bg-accent-600 text-sm"
 										>
 											Save
 										</button>
 										<button
 											onClick={cancelEditing}
-											className="px-4 py-1 bg-gray-300 dark:bg-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-400 dark:hover:bg-slate-500 text-sm"
+											className="px-4 py-1 bg-app-line text-ink rounded hover:bg-app-muted text-sm"
 										>
 											Cancel
 										</button>
 									</div>
 								</div>
 							) : (
-								<p className="text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{comment.content}</p>
+								<p className="text-ink whitespace-pre-wrap">{comment.content}</p>
 							)}
 						</div>
 					))

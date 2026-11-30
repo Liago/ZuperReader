@@ -33,7 +33,7 @@ const SORT_CHOICES: SortChoice[] = [
 
 function GridSkeleton() {
 	return (
-		<div className="overflow-hidden rounded-[28px] border border-app-line bg-app-card">
+		<div className="overflow-hidden rounded-2xl border border-app-line bg-app-card">
 			<div className="aspect-16/10 animate-pulse bg-app-surface" />
 			<div className="space-y-3 p-5">
 				<div className="h-4 w-1/3 animate-pulse rounded bg-app-surface" />
@@ -352,7 +352,7 @@ export default function ArticleList({ userId }: ArticleListProps) {
 						{[...Array(6)].map((_, i) => <GridSkeleton key={i} />)}
 					</div>
 				) : (
-					<div className="divide-y divide-app-line overflow-hidden rounded-[28px] border border-app-line bg-app-card">
+					<div className="divide-y divide-app-line overflow-hidden rounded-2xl border border-app-line bg-app-card">
 						{[...Array(5)].map((_, i) => <RowSkeleton key={i} />)}
 					</div>
 				)
@@ -360,14 +360,14 @@ export default function ArticleList({ userId }: ArticleListProps) {
 
 			{/* Error */}
 			{!loading && error && (
-				<div className="rounded-[28px] border border-app-line bg-app-card px-6 py-16 text-center">
+				<div className="rounded-2xl border border-app-line bg-app-card px-6 py-16 text-center">
 					<p className="font-semibold text-accent">{error}</p>
 				</div>
 			)}
 
 			{/* Empty */}
 			{!loading && !error && articles.length === 0 && (
-				<div className="rounded-[28px] border border-app-line bg-app-card px-6 py-20 text-center">
+				<div className="rounded-2xl border border-app-line bg-app-card px-6 py-20 text-center">
 					<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-app-surface">
 						<BookOpen size={28} className="text-accent opacity-60" strokeWidth={1.75} />
 					</div>
@@ -397,7 +397,7 @@ export default function ArticleList({ userId }: ArticleListProps) {
 
 			{/* List */}
 			{!loading && !error && articles.length > 0 && viewMode === 'list' && (
-				<div className="divide-y divide-app-line overflow-hidden rounded-[28px] border border-app-line bg-app-card">
+				<div className="divide-y divide-app-line overflow-hidden rounded-2xl border border-app-line bg-app-card">
 					{articles.map((article, index) => (
 						<ArticleRow
 							key={article.id}
@@ -433,11 +433,11 @@ export default function ArticleList({ userId }: ArticleListProps) {
 			{showDeleteConfirm && articleToDelete && (
 				<div
 					className="fixed inset-0 z-50 grid place-items-center p-4"
-					style={{ background: 'rgba(32,30,29,.42)' }}
+					style={{ background: 'var(--app-scrim)' }}
 					onClick={handleDeleteCancel}
 				>
 					<div
-						className="w-full max-w-[440px] rounded-[28px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
+						className="w-full max-w-[440px] rounded-[22px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
 						onClick={(e) => e.stopPropagation()}
 					>
 						<h2 className="font-heading text-[24px] text-ink">Delete article</h2>

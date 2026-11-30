@@ -41,7 +41,7 @@ export default function ArticleCard({
 	return (
 		<article
 			onClick={() => onClick(article.id)}
-			className="group flex cursor-pointer flex-col overflow-hidden rounded-[28px] border border-app-line bg-app-card transition-[transform,box-shadow] duration-180 ease-out hover:-translate-y-0.5 hover:[box-shadow:var(--shadow-card-hover)]"
+			className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-app-line bg-app-card transition-[transform,box-shadow] duration-180 ease-out hover:-translate-y-0.5 hover:[box-shadow:var(--shadow-card-hover)]"
 		>
 			{/* Cover */}
 			<div className="relative aspect-16/10 overflow-hidden bg-app-surface">

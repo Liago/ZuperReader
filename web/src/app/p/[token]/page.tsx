@@ -6,6 +6,7 @@ import { createClient } from '@supabase/supabase-js';
 import { ExternalLink } from 'lucide-react';
 import type { PublicArticle } from '@/lib/supabase';
 import { sanitizeArticleHtml } from '@/lib/sanitizeArticleHtml';
+import { READER_FONT_STACK } from '@/lib/readerFonts';
 import PublicFontSizeControl, { DEFAULT_PUBLIC_FONT_SIZE } from '@/components/PublicFontSizeControl';
 
 // Revoking a link must take effect immediately: never cache this page.
@@ -92,7 +93,8 @@ export default async function PublicArticlePage({ params }: PageProps) {
 	const proseStyle: React.CSSProperties & Record<string, string> = {
 		// Set by PublicFontSizeControl (A− / A+); children of .prose scale in em
 		fontSize: `var(--public-font-size, ${DEFAULT_PUBLIC_FONT_SIZE}px)`,
-		fontFamily: 'var(--font-body)',
+		fontFamily: READER_FONT_STACK.serif,
+		lineHeight: '1.72',
 		'--tw-prose-body': 'var(--app-ink)',
 		'--tw-prose-headings': 'var(--app-ink)',
 		'--tw-prose-links': 'var(--app-accent)',
@@ -160,7 +162,7 @@ export default async function PublicArticlePage({ params }: PageProps) {
 
 					{content ? (
 						<div
-							className="public-article html-chunk prose leading-relaxed mt-8 max-w-none break-words prose-headings:font-heading prose-a:no-underline hover:prose-a:underline prose-img:rounded-2xl prose-blockquote:border-l-[3px] prose-blockquote:not-italic prose-blockquote:pl-5 prose-blockquote:font-normal [&_iframe]:aspect-video [&_iframe]:h-auto [&_iframe]:w-full [&_iframe]:rounded-2xl [&_img]:h-auto [&_img]:max-w-full"
+							className="public-article html-chunk prose mt-8 max-w-none break-words prose-headings:font-heading prose-a:no-underline hover:prose-a:underline prose-img:rounded-[14px] prose-blockquote:border-l-[3px] prose-blockquote:not-italic prose-blockquote:pl-5 prose-blockquote:font-normal [&_iframe]:aspect-video [&_iframe]:h-auto [&_iframe]:w-full [&_iframe]:rounded-2xl [&_img]:h-auto [&_img]:max-w-full"
 							style={proseStyle}
 							dangerouslySetInnerHTML={{ __html: content }}
 						/>
@@ -172,7 +174,7 @@ export default async function PublicArticlePage({ params }: PageProps) {
 				</article>
 
 				{/* Footer CTA */}
-				<footer className="mt-14 rounded-[22px] border border-app-line bg-app-card p-6 text-center">
+				<footer className="mt-14 rounded-2xl border border-app-line bg-app-card p-6 text-center">
 					<p className="font-heading text-[22px] text-ink">Read without distractions</p>
 					<p className="mt-1.5 text-[13.5px] text-app-muted">
 						This article was shared with you via SuperReader, the clean reader for the web.

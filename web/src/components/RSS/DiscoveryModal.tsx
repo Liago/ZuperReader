@@ -132,27 +132,27 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 	};
 
 	return (
-		<div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+		<div className="fixed inset-0 bg-[var(--app-scrim)] flex items-center justify-center p-4 z-50">
 			<div
-				className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full transform transition-all"
+				className="bg-app-card rounded-[22px] [box-shadow:var(--shadow-modal)] max-w-2xl w-full transform transition-all"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* Header */}
-				<div className="flex items-center justify-between p-5 border-b border-gray-100">
+				<div className="flex items-center justify-between p-5 border-b border-app-line">
 					<div className="flex items-center gap-3">
-						<div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-pink-500 rounded-xl flex items-center justify-center">
+						<div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center">
 							<svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
 							</svg>
 						</div>
 						<div>
-							<h2 className="text-xl font-bold text-gray-900">Discover RSS Feeds</h2>
-							<p className="text-sm text-gray-500">Find feeds by site name or domain</p>
+							<h2 className="text-xl font-bold text-ink">Discover RSS Feeds</h2>
+							<p className="text-sm text-app-muted">Find feeds by site name or domain</p>
 						</div>
 					</div>
 					<button
 						onClick={handleClose}
-						className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+						className="p-2 text-app-muted hover:text-app-muted hover:bg-app-hover rounded-lg transition-colors"
 					>
 						<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -163,12 +163,12 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 				{/* Content */}
 				<form onSubmit={handleSearch} className="p-5">
 					<div className="relative">
-						<label htmlFor="search-url" className="text-sm font-medium text-gray-700 mb-2 block">
+						<label htmlFor="search-url" className="text-sm font-medium text-ink mb-2 block">
 							Site Name, Domain, or URL
 						</label>
 						<div className="relative">
 							<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-								<svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<svg className="h-5 w-5 text-app-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
 								</svg>
 							</div>
@@ -178,7 +178,7 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 								value={searchUrl}
 								onChange={(e) => setSearchUrl(e.target.value)}
 								placeholder="e.g., TechCrunch, theverge.com"
-								className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 text-gray-900 placeholder-gray-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+								className="w-full pl-10 pr-4 py-3 border-2 border-app-line rounded-xl focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent text-ink placeholder:text-app-muted transition-all disabled:opacity-50 disabled:cursor-not-allowed"
 								disabled={isSearching}
 							/>
 						</div>
@@ -196,24 +196,24 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 					)}
 
 					{discoveredFeeds.length > 0 && (
-						<div className="mt-4 max-h-96 overflow-y-auto border-2 border-gray-200 rounded-xl">
-							<div className="divide-y divide-gray-100">
+						<div className="mt-4 max-h-96 overflow-y-auto border-2 border-app-line rounded-xl">
+							<div className="divide-y divide-app-line">
 								{discoveredFeeds.map((feed) => {
 									const isAdded = addedFeeds.has(feed.url);
 									const isAdding = addingFeed[feed.url];
 
 									return (
-										<div key={feed.url} className="p-4 hover:bg-gradient-to-r hover:from-orange-50/50 hover:to-pink-50/50 transition-all">
+										<div key={feed.url} className="p-4 hover:bg-app-hover transition-all">
 											<div className="flex items-start justify-between gap-4">
 												<div className="flex-1 min-w-0">
-													<h4 className="text-sm font-semibold text-gray-900 truncate">
+													<h4 className="text-sm font-semibold text-ink truncate">
 														{feed.title}
 													</h4>
-													<a href={feed.siteUrl || feed.url} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 truncate mt-1 hover:underline">
+													<a href={feed.siteUrl || feed.url} target="_blank" rel="noopener noreferrer" className="text-xs text-app-muted truncate mt-1 hover:underline">
 														{feed.url}
 													</a>
 													<div className="mt-2">
-														<span className="inline-flex items-center px-2 py-1 rounded-lg text-xs font-medium bg-gradient-to-r from-orange-100 to-pink-100 text-orange-800">
+														<span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-accent-100 text-accent-800">
 															{feed.type.toUpperCase()}
 														</span>
 													</div>
@@ -227,7 +227,7 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 																value={newFolderName}
 																onChange={(e) => setNewFolderName(e.target.value)}
 																placeholder="New folder name..."
-																className="flex-1 text-xs border-2 border-purple-300 rounded-lg px-3 py-2 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+																className="flex-1 text-xs border-2 border-accent-200 rounded-lg px-3 py-2 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent"
 																autoFocus
 																onKeyDown={(e) => {
 																	if (e.key === 'Enter') {
@@ -241,7 +241,7 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 															<button
 																type="button"
 																onClick={() => handleCreateNewFolder(feed.url)}
-																className="px-2 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:shadow-md transition-all"
+																className="px-2 py-2 bg-accent text-app-page rounded-lg hover:shadow-md transition-all"
 																title="Create folder"
 															>
 																<svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -251,7 +251,7 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 															<button
 																type="button"
 																onClick={handleCancelCreateFolder}
-																className="px-2 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all"
+																className="px-2 py-2 bg-app-line text-ink rounded-lg hover:bg-app-hover transition-all"
 																title="Cancel"
 															>
 																<svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -281,7 +281,7 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 																disabled={isAdded || isAdding}
 																className={`inline-flex items-center px-3 py-2 border border-transparent text-xs font-semibold rounded-xl shadow-sm text-white transition-all ${isAdded
 																		? 'bg-gradient-to-r from-green-500 to-emerald-500 cursor-not-allowed'
-																		: 'bg-gradient-to-r from-orange-500 to-pink-500 hover:shadow-lg hover:scale-105'
+																		: 'bg-accent hover:shadow-lg hover:scale-105'
 																	} disabled:opacity-50`}
 															>
 																{isAdding ? (
@@ -319,14 +319,14 @@ export default function DiscoveryModal({ isOpen, onClose, folders: initialFolder
 						<button
 							type="button"
 							onClick={handleClose}
-							className="px-4 py-2.5 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200 transition-colors"
+							className="px-4 py-2.5 bg-app-surface text-ink font-medium rounded-full hover:bg-app-hover transition-colors"
 						>
 							Close
 						</button>
 						<button
 							type="submit"
 							disabled={isSearching || !searchUrl.trim()}
-							className="relative px-6 py-2.5 bg-gradient-to-r from-orange-500 to-pink-500 text-white font-medium rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 overflow-hidden group"
+							className="relative px-6 py-2.5 bg-accent text-app-page font-medium rounded-full hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 overflow-hidden group"
 						>
 							{/* Shimmer effect */}
 							<div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>

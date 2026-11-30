@@ -257,9 +257,9 @@ export default function PublicLinksPage() {
 				{error && <p className="mt-4 text-[13px] font-semibold text-accent">{error}</p>}
 
 				{loading ? (
-					<div className="mt-6 h-64 animate-pulse rounded-[28px] border border-app-line bg-app-card" />
+					<div className="mt-6 h-64 animate-pulse rounded-2xl border border-app-line bg-app-card" />
 				) : rows.length === 0 ? (
-					<div className="mt-6 rounded-[28px] border border-app-line bg-app-card px-6 py-20 text-center">
+					<div className="mt-6 rounded-2xl border border-app-line bg-app-card px-6 py-20 text-center">
 						<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-app-surface">
 							<Globe size={28} className="text-accent opacity-60" strokeWidth={1.75} />
 						</div>
@@ -271,12 +271,12 @@ export default function PublicLinksPage() {
 				) : (
 					<>
 						{active.length > 0 && (
-							<div className="mt-6 overflow-hidden rounded-[28px] border border-app-line bg-app-card">{active.map(renderRow)}</div>
+							<div className="mt-6 overflow-hidden rounded-2xl border border-app-line bg-app-card">{active.map(renderRow)}</div>
 						)}
 						{expired.length > 0 && (
 							<>
 								<div className="mt-8 px-1 text-[11px] font-bold uppercase tracking-[0.12em] text-app-muted">Expired</div>
-								<div className="mt-2 overflow-hidden rounded-[28px] border border-app-line bg-app-card">{expired.map(renderRow)}</div>
+								<div className="mt-2 overflow-hidden rounded-2xl border border-app-line bg-app-card">{expired.map(renderRow)}</div>
 							</>
 						)}
 					</>
@@ -287,11 +287,11 @@ export default function PublicLinksPage() {
 			{confirmRevoke && (
 				<div
 					className="fixed inset-0 z-50 grid place-items-center p-4"
-					style={{ background: 'rgba(32,30,29,.42)' }}
+					style={{ background: 'var(--app-scrim)' }}
 					onClick={() => setConfirmRevoke(null)}
 				>
 					<div
-						className="w-full max-w-[440px] rounded-[28px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
+						className="w-full max-w-[440px] rounded-[22px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
 						onClick={(e) => e.stopPropagation()}
 					>
 						<h2 className="font-heading text-[24px] text-ink">Revoke public link</h2>

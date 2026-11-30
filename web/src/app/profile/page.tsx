@@ -1,5 +1,6 @@
 'use client';
 
+import { READER_FACE_LABEL, readerFaceFor } from '../../lib/readerFonts';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -81,8 +82,8 @@ export default function ProfilePage() {
 		? new Date(user.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 		: null;
 
-	const readingDefault = `${preferences.fontFamily === 'serif' ? 'Serif' : 'Figtree'} · ${preferences.fontSize}px`;
-	const appearance = theme === 'auto' ? 'Auto (system)' : theme === 'dark' ? 'Dark' : 'Cream';
+	const readingDefault = `${READER_FACE_LABEL[readerFaceFor(preferences.fontFamily)]} · ${preferences.fontSize} pt`;
+	const appearance = theme === 'auto' ? 'Auto (system)' : theme === 'dark' ? 'Dark' : 'Light';
 
 	const maxCount = Math.max(1, ...activity.map((a) => a.count));
 	const peakIdx = activity.reduce((best, a, i, arr) => (a.count > arr[best].count ? i : best), 0);
@@ -135,7 +136,7 @@ export default function ProfilePage() {
 							value={bio}
 							onChange={(e) => setBio(e.target.value)}
 							rows={2}
-							className="w-full resize-none rounded-[18px] border border-app-line bg-app-surface px-4 py-2.5 text-[14px] text-ink focus:border-accent focus:outline-none"
+							className="w-full resize-none rounded-[14px] border border-app-line bg-app-surface px-4 py-2.5 text-[14px] text-ink focus:border-accent focus:outline-none"
 						/>
 						<div className="mt-3 flex justify-end gap-2.5">
 							<button
@@ -217,7 +218,7 @@ export default function ProfilePage() {
 function StatCard({ label, value, tone }: { label: string; value?: number; tone?: 'accent' | 'sage' }) {
 	const figureColor = tone === 'sage' ? 'text-sage-700' : tone === 'accent' ? 'text-accent-700' : 'text-ink';
 	return (
-		<div className="rounded-[22px] border border-app-line bg-app-card p-5">
+		<div className="rounded-2xl border border-app-line bg-app-card p-5">
 			<div className={`font-heading text-[34px] leading-none ${figureColor}`}>{value ?? '—'}</div>
 			<div className="mt-1.5 text-[12.5px] text-app-muted">{label}</div>
 		</div>

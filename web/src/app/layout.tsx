@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist, Geist_Mono, Roboto, Lato, Open_Sans, Ubuntu, Montserrat, Caprasimo, Figtree } from "next/font/google";
+import { Geist_Mono, Inter, Lora, Figtree } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "../contexts/AuthContext";
 import { ThemeProvider } from "../contexts/ThemeContext";
@@ -10,9 +10,28 @@ import { ArticlesProvider } from "../contexts/ArticlesContext";
 import { ArticleFiltersProvider } from "../contexts/ArticleFiltersContext";
 import { QueryProvider } from "../contexts/QueryProvider";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+// Editorial Teal (shared with iOS): one interface face — Inter on the web,
+// SF Pro on iOS — plus the reader body faces bundled in the iOS app
+// (Lora = default serif, Figtree = sans) and a monospaced cut.
+const inter = Inter({
+	variable: "--font-inter",
 	subsets: ["latin"],
+	display: "swap",
+});
+
+const lora = Lora({
+	weight: ['400', '700'],
+	style: ['normal', 'italic'],
+	variable: "--font-lora",
+	subsets: ["latin"],
+	display: "swap",
+});
+
+const figtree = Figtree({
+	weight: ['400', '500', '600', '700'],
+	variable: "--font-figtree",
+	subsets: ["latin"],
+	display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -20,47 +39,12 @@ const geistMono = Geist_Mono({
 	subsets: ["latin"],
 });
 
-const roboto = Roboto({
-	weight: ['300', '400', '500', '700'],
-	variable: "--font-roboto",
-	subsets: ["latin"],
-});
-
-const lato = Lato({
-	weight: ['300', '400', '700', '900'],
-	variable: "--font-lato",
-	subsets: ["latin"],
-});
-
-const openSans = Open_Sans({
-	variable: "--font-open-sans",
-	subsets: ["latin"],
-});
-
-const ubuntu = Ubuntu({
-	weight: ['300', '400', '500', '700'],
-	variable: "--font-ubuntu",
-	subsets: ["latin"],
-});
-
-const montserrat = Montserrat({
-	weight: ['300', '400', '500', '600', '700'],
-	variable: "--font-montserrat",
-	subsets: ["latin"],
-});
-
-// Organic design system pairing: Caprasimo (display) + Figtree (body)
-const caprasimo = Caprasimo({
-	weight: ['400'],
-	variable: "--font-caprasimo",
-	subsets: ["latin"],
-});
-
-const figtree = Figtree({
-	weight: ['400', '500', '600', '700'],
-	variable: "--font-figtree",
-	subsets: ["latin"],
-});
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#ffffff" },
+		{ media: "(prefers-color-scheme: dark)", color: "#0f1213" },
+	],
+};
 
 export const metadata: Metadata = {
 	title: "SuperReader",
@@ -87,7 +71,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable} ${lato.variable} ${openSans.variable} ${ubuntu.variable} ${montserrat.variable} ${caprasimo.variable} ${figtree.variable} antialiased`}
+				className={`${inter.variable} ${lora.variable} ${figtree.variable} ${geistMono.variable} font-sans antialiased`}
 			>
 				<QueryProvider>
 					<AuthProvider>

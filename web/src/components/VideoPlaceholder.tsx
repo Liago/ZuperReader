@@ -91,11 +91,11 @@ const getProviderColor = (provider: VideoInfo['provider']) => {
 		case 'youtube':
 			return 'from-red-600 to-red-700';
 		case 'vimeo':
-			return 'from-cyan-500 to-blue-600';
+			return '';
 		case 'reddit':
-			return 'from-orange-500 to-orange-600';
+			return '';
 		default:
-			return 'from-purple-500 to-pink-600';
+			return '';
 	}
 };
 
@@ -154,7 +154,7 @@ export default function VideoPlaceholder({ videoInfo, onClick, colorTheme = 'lig
 			style={{ aspectRatio: '16/9' }}
 		>
 			{/* Background / Thumbnail */}
-			<div className={`absolute inset-0 ${isDark ? 'bg-slate-800' : 'bg-gray-100'}`}>
+			<div className={`absolute inset-0 bg-app-surface`}>
 				{thumbnailUrl && !imageError ? (
 					<>
 						<img
@@ -167,7 +167,7 @@ export default function VideoPlaceholder({ videoInfo, onClick, colorTheme = 'lig
 						/>
 						{/* Loading skeleton */}
 						{!imageLoaded && (
-							<div className={`absolute inset-0 animate-pulse ${isDark ? 'bg-slate-700' : 'bg-gray-200'}`} />
+							<div className={`absolute inset-0 animate-pulse bg-app-line`} />
 						)}
 					</>
 				) : (
@@ -212,7 +212,7 @@ export default function VideoPlaceholder({ videoInfo, onClick, colorTheme = 'lig
 			<div className="absolute top-4 left-4">
 				<div className={`
 					flex items-center gap-2 px-3 py-1.5 rounded-full
-					bg-white/95 dark:bg-slate-900/95 backdrop-blur-md
+					bg-app-card/95 backdrop-blur-md
 					shadow-lg border border-white/20
 					transform transition-all duration-300
 					group-hover:translate-y-0.5
@@ -220,7 +220,7 @@ export default function VideoPlaceholder({ videoInfo, onClick, colorTheme = 'lig
 					<span className={`text-${videoInfo.provider === 'youtube' ? 'red-600' : videoInfo.provider === 'vimeo' ? 'cyan-600' : 'orange-500'}`}>
 						<ProviderIcon provider={videoInfo.provider} />
 					</span>
-					<span className={`text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-gray-800'}`}>
+					<span className={`text-sm font-semibold text-ink`}>
 						{getProviderName(videoInfo.provider)}
 					</span>
 				</div>

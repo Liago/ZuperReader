@@ -93,14 +93,14 @@ export default function OptimizedImage({
 		>
 			{/* Blur placeholder */}
 			{!isLoaded && !hasError && (
-				<div className="absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200 animate-pulse" />
+				<div className="absolute inset-0 bg-app-surface animate-pulse" />
 			)}
 
 			{/* Error state */}
 			{hasError && (
-				<div className="absolute inset-0 bg-gray-100 flex items-center justify-center">
+				<div className="absolute inset-0 bg-app-surface flex items-center justify-center">
 					<svg
-						className="w-12 h-12 text-gray-400"
+						className="w-12 h-12 text-app-muted"
 						fill="none"
 						viewBox="0 0 24 24"
 						stroke="currentColor"
@@ -135,7 +135,7 @@ export default function OptimizedImage({
 			{/* Loading indicator */}
 			{!isLoaded && !hasError && isInView && (
 				<div className="absolute inset-0 flex items-center justify-center">
-					<div className="w-8 h-8 border-3 border-gray-300 border-t-purple-600 rounded-full animate-spin" />
+					<div className="w-8 h-8 border-3 border-app-line border-t-accent rounded-full animate-spin" />
 				</div>
 			)}
 		</div>

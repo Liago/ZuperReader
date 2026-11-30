@@ -81,34 +81,34 @@ function ShareContent() {
 
 	return (
 		<div className="min-h-screen app-bg-gradient flex flex-col justify-center items-center p-4">
-			<div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 max-w-sm w-full text-center">
+			<div className="bg-app-card rounded-2xl shadow-xl p-8 max-w-sm w-full text-center">
 				<div className="mb-6">
-					<div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl mx-auto flex items-center justify-center shadow-lg">
+					<div className="w-16 h-16 bg-accent rounded-2xl mx-auto flex items-center justify-center shadow-lg">
 						<svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
 						</svg>
 					</div>
 				</div>
 
-				<h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+				<h1 className="text-2xl font-bold text-ink mb-2">
 					Saving Article
 				</h1>
 
 				<div className="py-4">
 					{status === 'initializing' || status === 'authenticating' ? (
 						<div className="flex flex-col items-center gap-3">
-							<div className="w-6 h-6 border-2 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
-							<p className="text-gray-500 dark:text-gray-400 text-sm">Please wait...</p>
+							<div className="w-6 h-6 border-2 border-accent-200 border-t-accent rounded-full animate-spin"></div>
+							<p className="text-app-muted text-sm">Please wait...</p>
 						</div>
 					) : status === 'parsing' ? (
 						<div className="flex flex-col items-center gap-3">
-							<div className="w-6 h-6 border-2 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
-							<p className="text-gray-500 dark:text-gray-400 text-sm">Reading the article...</p>
+							<div className="w-6 h-6 border-2 border-accent-200 border-t-accent rounded-full animate-spin"></div>
+							<p className="text-app-muted text-sm">Reading the article...</p>
 						</div>
 					) : status === 'saving' ? (
 						<div className="flex flex-col items-center gap-3">
-							<div className="w-6 h-6 border-2 border-pink-200 border-t-pink-600 rounded-full animate-spin"></div>
-							<p className="text-gray-500 dark:text-gray-400 text-sm">Saving to your list...</p>
+							<div className="w-6 h-6 border-2 border-accent-200 border-t-accent rounded-full animate-spin"></div>
+							<p className="text-app-muted text-sm">Saving to your list...</p>
 						</div>
 					) : status === 'success' ? (
 						<div className="flex flex-col items-center gap-3 animate-fade-in">
@@ -118,7 +118,7 @@ function ShareContent() {
 								</svg>
 							</div>
 							<p className="text-green-600 dark:text-green-400 font-medium">Successfully saved!</p>
-							<p className="text-sm text-gray-500 dark:text-gray-400">Redirecting to your library...</p>
+							<p className="text-sm text-app-muted">Redirecting to your library...</p>
 						</div>
 					) : (
 						<div className="flex flex-col items-center gap-4">
@@ -129,7 +129,7 @@ function ShareContent() {
 							</div>
 							<button
 								onClick={() => router.push('/')}
-								className="mt-2 px-6 py-2 bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-200 font-medium rounded-xl hover:bg-gray-200 dark:hover:bg-slate-600 transition-colors"
+								className="mt-2 px-6 py-2 bg-app-surface text-ink font-medium rounded-full hover:bg-app-hover transition-colors"
 							>
 								Back to Home
 							</button>
@@ -145,7 +145,7 @@ export default function SharePage() {
 	return (
 		<Suspense fallback={
 			<div className="min-h-screen flex items-center justify-center app-bg-gradient">
-				<div className="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
+				<div className="w-12 h-12 border-4 border-accent-200 border-t-accent rounded-full animate-spin"></div>
 			</div>
 		}>
 			<ShareContent />

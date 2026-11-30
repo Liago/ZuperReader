@@ -31,7 +31,7 @@ export default function MediaPlayerModal({ isOpen, onClose, videoUrl }: MediaPla
       />
 
       {/* Content */}
-      <div className="relative w-full max-w-6xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 border border-gray-800/50">
+      <div className="relative w-full max-w-6xl aspect-video bg-app-card rounded-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 border border-app-line">
         
         {/* Close Button */}
         <button 

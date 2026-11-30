@@ -224,7 +224,7 @@ export default function RSSSidebar({
 
 				{/* Add Feed form */}
 				{newFeedMode && (
-					<form onSubmit={handleAddFeed} className="mb-4 rounded-[18px] border border-app-line bg-app-card p-3">
+					<form onSubmit={handleAddFeed} className="mb-4 rounded-[14px] border border-app-line bg-app-card p-3">
 						<input
 							type="url"
 							value={newFeedUrl}
@@ -258,7 +258,7 @@ export default function RSSSidebar({
 
 				{/* New folder form */}
 				{newFolderMode && (
-					<form onSubmit={handleCreateFolder} className="mb-4 rounded-[18px] border border-app-line bg-app-card p-3">
+					<form onSubmit={handleCreateFolder} className="mb-4 rounded-[14px] border border-app-line bg-app-card p-3">
 						<input
 							type="text"
 							value={newFolderName}

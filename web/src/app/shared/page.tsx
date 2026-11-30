@@ -252,11 +252,11 @@ export default function SharedPage() {
 			{showFindFriends && (
 				<div
 					className="fixed inset-0 z-50 grid place-items-center p-4"
-					style={{ background: 'rgba(32,30,29,.42)' }}
+					style={{ background: 'var(--app-scrim)' }}
 					onClick={() => setShowFindFriends(false)}
 				>
 					<div
-						className="max-h-[85vh] w-full max-w-[520px] overflow-y-auto rounded-[28px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
+						className="max-h-[85vh] w-full max-w-[520px] overflow-y-auto rounded-[22px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]"
 						onClick={(e) => e.stopPropagation()}
 					>
 						<div className="flex items-start justify-between gap-4">
@@ -280,7 +280,7 @@ export default function SharedPage() {
 									{pendingRequests.map((r) => (
 										<div
 											key={r.friendship_id}
-											className="flex items-center gap-3 rounded-[18px] border border-app-line px-3 py-2.5"
+											className="flex items-center gap-3 rounded-[14px] border border-app-line px-3 py-2.5"
 										>
 											<span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-sage text-[13px] font-semibold text-app-page">
 												{r.user.display_name?.charAt(0).toUpperCase() || '?'}

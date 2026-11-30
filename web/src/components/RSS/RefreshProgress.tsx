@@ -16,7 +16,7 @@ export default function RefreshProgress({ current, total, isVisible }: RefreshPr
 
 	return (
 		<div className="fixed left-1/2 top-20 z-50 -translate-x-1/2 animate-in fade-in slide-in-from-top-4 duration-300">
-			<div className="min-w-[320px] max-w-md rounded-[28px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]">
+			<div className="min-w-[320px] max-w-md rounded-[22px] border border-app-line bg-app-card p-6 [box-shadow:var(--shadow-modal)]">
 				{/* Header */}
 				<div className="mb-4 flex items-center justify-between gap-4">
 					<div className="flex items-center gap-3">

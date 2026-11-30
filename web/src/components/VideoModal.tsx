@@ -47,11 +47,11 @@ const getProviderColor = (provider?: VideoInfo['provider']) => {
 		case 'youtube':
 			return { gradient: 'from-red-500 via-red-600 to-red-700', text: 'text-red-500', bg: 'bg-red-500' };
 		case 'vimeo':
-			return { gradient: 'from-cyan-500 via-blue-500 to-blue-600', text: 'text-cyan-500', bg: 'bg-cyan-500' };
+			return { gradient: '', text: 'text-accent', bg: 'bg-accent' };
 		case 'reddit':
-			return { gradient: 'from-orange-500 via-orange-600 to-red-600', text: 'text-orange-500', bg: 'bg-orange-500' };
+			return { gradient: 'to-red-600', text: 'text-accent', bg: 'bg-accent' };
 		default:
-			return { gradient: 'from-purple-500 via-pink-500 to-rose-500', text: 'text-purple-500', bg: 'bg-purple-500' };
+			return { gradient: '', text: 'text-accent', bg: 'bg-accent' };
 	}
 };
 
@@ -208,12 +208,12 @@ export default function VideoModal({ isOpen, onClose, videoSrc, videoTitle, vide
 
 				{/* Video Player Area */}
 				<div className="flex-1 flex items-center justify-center p-4 md:p-8">
-					<div className="relative w-full max-w-7xl mx-auto rounded-2xl overflow-hidden shadow-2xl bg-black">
+					<div className="relative w-full max-w-7xl mx-auto rounded-2xl overflow-hidden shadow-2xl bg-app-card">
 						{/* Aspect ratio container */}
 						<div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
 							{/* Loading State */}
 							{isLoading && (
-								<div className="absolute inset-0 flex items-center justify-center bg-black z-10">
+								<div className="absolute inset-0 flex items-center justify-center bg-app-card z-10">
 									<div className="flex flex-col items-center gap-4">
 										{/* Animated loader */}
 										<div className="relative">

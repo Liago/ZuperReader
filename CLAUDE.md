@@ -74,6 +74,27 @@ Key entities defined in `web/src/lib/supabase.ts`:
 - `UserProfile`, `Friendship`, `ArticleShare` - user and social features
 - `UserPreferences` - font, theme, line_height, content_width, view_mode settings
 
+## Design system (Editorial Teal, web + iOS)
+
+Web and iOS share one design system. iOS is the source of truth:
+`ios/SuperReader/SuperReader/Core/Theme/Theme.swift`. The web mirrors it in
+`web/src/app/globals.css` (CSS variables exposed as Tailwind utilities):
+
+- Colors: `bg-app-page`, `bg-app-rail`, `bg-app-card`, `bg-app-surface`, `border-app-line`,
+  `text-ink`, `text-app-muted`, `bg-app-hover` (iOS `sink`), `accent` (teal `#33666C`,
+  dark `#7FB3B9`) with the `accent-100…900` ramp, `sage` = neutral slate (iOS `accent2`).
+  Light/Dark are rebound under `[data-theme]`; Sepia is reader-only
+  (`[data-reader-theme="sepia"]`, `hooks/useReaderSepia.ts`, stored locally because the
+  `user_preferences.color_theme` CHECK has no 'sepia').
+- Type: Inter for every UI string (iOS: SF Pro), `font-heading` = Inter bold. Reader body:
+  Lora (serif, default), Figtree (sans), Mono — `web/src/lib/readerFonts.ts` also maps the
+  iOS values (`lora`, `literata`, `figtree`, …) stored in `font_family`.
+- Radii: card 16 (`rounded-2xl`), sheet/modal 22, thumbnail 14, pill/button 999.
+  No gradients, no image "washed" filter; scrim `var(--app-scrim)`, shadows only on
+  floating chrome and sheets.
+- Never hard-code Tailwind palette colors (purple/gray/…) in new UI: use the tokens.
+  Red/green stay only for destructive/success states. Text on `bg-accent` is `text-app-page`.
+
 ## Adding new Supabase tables
 
 Supabase stops auto-granting `public.*` to the Data API roles on 2026-10-30. The repo

@@ -61,24 +61,24 @@ export default function CustomSelect({
           border-2 transition-all duration-200
           flex items-center justify-between gap-2
           ${disabled
-            ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'
+            ? 'bg-app-surface border-app-line text-app-muted cursor-not-allowed'
             : isOpen
-              ? 'bg-gradient-to-r from-orange-50 to-pink-50 border-orange-300 text-gray-900 shadow-md'
-              : 'bg-white border-gray-200 text-gray-700 hover:border-orange-300 hover:bg-gradient-to-r hover:from-orange-50/50 hover:to-pink-50/50'
+              ? 'bg-accent-100 border-accent-200 text-ink shadow-md'
+              : 'bg-app-card border-app-line text-ink hover:border-accent-200 hover:bg-app-hover'
           }
         `}
       >
         <span className="truncate flex items-center gap-1.5">
           {selectedOption?.value === '' ? (
             <>
-              <svg className="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-3.5 h-3.5 text-app-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
               </svg>
               {displayText}
             </>
           ) : (
             <>
-              <svg className="w-3.5 h-3.5 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-3.5 h-3.5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
               </svg>
               {displayText}
@@ -88,7 +88,7 @@ export default function CustomSelect({
         <svg
           className={`w-4 h-4 transition-transform duration-200 flex-shrink-0 ${
             isOpen ? 'rotate-180' : ''
-          } ${disabled ? 'text-gray-400' : 'text-gray-500'}`}
+          } ${disabled ? 'text-app-muted' : 'text-app-muted'}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -99,7 +99,7 @@ export default function CustomSelect({
 
       {/* Dropdown menu */}
       {isOpen && !disabled && (
-        <div className="absolute z-10 mt-2 w-full min-w-[140px] bg-white rounded-lg shadow-xl border-2 border-gray-100 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute z-10 mt-2 w-full min-w-[140px] bg-app-card rounded-lg shadow-xl border-2 border-app-line overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="py-1 max-h-60 overflow-y-auto">
             {options.map((option) => {
               const isSelected = option.value === value;
@@ -114,8 +114,8 @@ export default function CustomSelect({
                     w-full px-3 py-2 text-xs font-medium text-left
                     transition-all duration-150 flex items-center gap-2
                     ${isSelected
-                      ? 'bg-gradient-to-r from-orange-500 to-pink-500 text-white'
-                      : 'text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-pink-50 hover:text-gray-900'
+                      ? 'bg-accent text-app-page'
+                      : 'text-ink hover:bg-app-hover hover:text-ink'
                     }
                   `}
                 >
@@ -126,11 +126,11 @@ export default function CustomSelect({
                   )}
 
                   {isUncategorized ? (
-                    <svg className={`w-3.5 h-3.5 flex-shrink-0 ${isSelected ? 'text-white' : 'text-gray-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className={`w-3.5 h-3.5 flex-shrink-0 ${isSelected ? 'text-app-page' : 'text-app-muted'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
                   ) : !isSelected && (
-                    <svg className="w-3.5 h-3.5 text-orange-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-3.5 h-3.5 text-accent flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                     </svg>
                   )}

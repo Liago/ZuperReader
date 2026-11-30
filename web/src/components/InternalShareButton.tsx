@@ -77,11 +77,11 @@ export default function InternalShareButton({ articleId, articleTitle }: Interna
 			{showModal && (
 				<div
 					className="fixed inset-0 z-50 grid place-items-center p-4"
-					style={{ background: 'rgba(32,30,29,.42)' }}
+					style={{ background: 'var(--app-scrim)' }}
 					onClick={handleClose}
 				>
 					<div
-						className="max-h-[80vh] w-full max-w-md overflow-hidden rounded-[28px] border border-app-line bg-app-card [box-shadow:var(--shadow-modal)]"
+						className="max-h-[80vh] w-full max-w-md overflow-hidden rounded-[22px] border border-app-line bg-app-card [box-shadow:var(--shadow-modal)]"
 						onClick={(e) => e.stopPropagation()}
 					>
 						{/* Header */}
@@ -117,7 +117,7 @@ export default function InternalShareButton({ articleId, articleTitle }: Interna
 												<li
 													key={friend.friendship_id}
 													onClick={() => toggleFriend(friend.user.id)}
-													className={`flex cursor-pointer items-center gap-3 rounded-[18px] border p-3 transition-colors ${
+													className={`flex cursor-pointer items-center gap-3 rounded-[14px] border p-3 transition-colors ${
 														isSelected ? 'border-accent bg-accent-100' : 'border-app-line hover:bg-app-hover'
 													}`}
 												>
@@ -147,7 +147,7 @@ export default function InternalShareButton({ articleId, articleTitle }: Interna
 										onChange={(e) => setMessage(e.target.value)}
 										placeholder="Add a message (optional)…"
 										rows={2}
-										className="w-full resize-none rounded-[18px] border border-app-line bg-app-surface px-4 py-3 text-[14px] text-ink placeholder:text-app-muted focus:border-accent focus:outline-none"
+										className="w-full resize-none rounded-[14px] border border-app-line bg-app-surface px-4 py-3 text-[14px] text-ink placeholder:text-app-muted focus:border-accent focus:outline-none"
 									/>
 								</div>
 
