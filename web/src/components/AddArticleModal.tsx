@@ -217,8 +217,8 @@ export default function AddArticleModal({ isOpen, onClose, userId, onArticleAdde
 								}`}
 							>
 								<span
-									className={`absolute top-0.5 h-4 w-4 rounded-full bg-app-card transition-transform ${
-										addToQueue ? 'translate-x-[15px]' : 'translate-x-0.5'
+									className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-app-card transition-transform ${
+										addToQueue ? 'translate-x-[14px]' : 'translate-x-0'
 									}`}
 								/>
 							</button>
