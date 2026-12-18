@@ -1,6 +1,5 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import { ExternalLink } from 'lucide-react';
@@ -113,9 +112,9 @@ export default async function PublicArticlePage({ params }: PageProps) {
 			{/* Top bar */}
 			<header className="sticky top-0 z-30 border-b border-app-line bg-app-page">
 				<div className="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-5 py-3">
-					<Link href="/" className="font-heading text-[20px] text-ink">
+					<span className="font-heading text-[20px] text-ink">
 						SuperReader
-					</Link>
+					</span>
 					<div className="flex items-center gap-2">
 						<PublicFontSizeControl />
 						<a
@@ -194,12 +193,6 @@ export default async function PublicArticlePage({ params }: PageProps) {
 						</p>
 					)}
 					<div className="mt-4 flex flex-wrap justify-center gap-2.5">
-						<Link
-							href="/login"
-							className="rounded-full bg-accent px-5 py-2.5 font-heading text-[15px] text-app-page transition-colors hover:bg-accent-600"
-						>
-							Try SuperReader
-						</Link>
 						<a
 							href={article.url}
 							target="_blank"
